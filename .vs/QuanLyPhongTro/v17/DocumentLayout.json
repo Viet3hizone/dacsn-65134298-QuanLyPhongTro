@@ -3,28 +3,48 @@
   "WorkspaceRootPath": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|d:\\foundational_course_project\\dacsn-65134298-quanlyphongtro\\quanlyphongtro\\forms\\frmlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|solutionrelative:quanlyphongtro\\forms\\frmlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|d:\\foundational_course_project\\dacsn-65134298-quanlyphongtro\\quanlyphongtro\\models\\session.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|solutionrelative:quanlyphongtro\\models\\session.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\quanlyphongtro\\forms\\frmlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|solutionrelative:quanlyphongtro\\forms\\frmlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|d:\\foundational_course_project\\dacsn-65134298-quanlyphongtro\\quanlyphongtro\\forms\\frmdangkychutro.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|solutionrelative:quanlyphongtro\\forms\\frmdangkychutro.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|d:\\foundational_course_project\\dacsn-65134298-quanlyphongtro\\quanlyphongtro\\forms\\frmtimphong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|solutionrelative:quanlyphongtro\\forms\\frmtimphong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\quanlyphongtro\\forms\\frmdangkychutro.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|solutionrelative:quanlyphongtro\\forms\\frmdangkychutro.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|d:\\foundational_course_project\\dacsn-65134298-quanlyphongtro\\quanlyphongtro\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|solutionrelative:quanlyphongtro\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|d:\\foundational_course_project\\dacsn-65134298-quanlyphongtro\\quanlyphongtro\\forms\\dulieumau.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|solutionrelative:quanlyphongtro\\forms\\dulieumau.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|d:\\foundational_course_project\\dacsn-65134298-quanlyphongtro\\quanlyphongtro\\forms\\frmhopdong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|solutionrelative:quanlyphongtro\\forms\\frmhopdong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|d:\\foundational_course_project\\dacsn-65134298-quanlyphongtro\\quanlyphongtro\\forms\\frmmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|solutionrelative:quanlyphongtro\\forms\\frmmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|d:\\foundational_course_project\\dacsn-65134298-quanlyphongtro\\quanlyphongtro\\forms\\frmkhachthue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|solutionrelative:quanlyphongtro\\forms\\frmkhachthue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\quanlyphongtro\\forms\\frmkhachthue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|solutionrelative:quanlyphongtro\\forms\\frmkhachthue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|d:\\foundational_course_project\\dacsn-65134298-quanlyphongtro\\quanlyphongtro\\forms\\frmphong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|solutionrelative:quanlyphongtro\\forms\\frmphong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|d:\\foundational_course_project\\dacsn-65134298-quanlyphongtro\\quanlyphongtro\\forms\\frmnhatro.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|solutionrelative:quanlyphongtro\\forms\\frmnhatro.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|d:\\foundational_course_project\\dacsn-65134298-quanlyphongtro\\quanlyphongtro\\forms\\frmtimphong.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
       "RelativeMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|solutionrelative:quanlyphongtro\\forms\\frmtimphong.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|d:\\foundational_course_project\\dacsn-65134298-quanlyphongtro\\quanlyphongtro\\dal\\db.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3F2A9C1E-7B44-4D52-9A1E-5C6D8E0B1A21}|QuanLyPhongTro\\QuanLyPhongTro.csproj|solutionrelative:quanlyphongtro\\dal\\db.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -39,77 +59,140 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "FrmLogin.cs",
-              "DocumentMoniker": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmLogin.cs",
-              "RelativeDocumentMoniker": "QuanLyPhongTro\\Forms\\FrmLogin.cs",
-              "ToolTip": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmLogin.cs",
-              "RelativeToolTip": "QuanLyPhongTro\\Forms\\FrmLogin.cs",
-              "ViewState": "AgIAABAAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Title": "Session.cs",
+              "DocumentMoniker": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Models\\Session.cs",
+              "RelativeDocumentMoniker": "QuanLyPhongTro\\Models\\Session.cs",
+              "ToolTip": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Models\\Session.cs",
+              "RelativeToolTip": "QuanLyPhongTro\\Models\\Session.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAgwAgAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T08:20:46.409Z",
+              "WhenOpened": "2026-11-29T08:58:58.324Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "FrmDangKyChuTro.cs",
+              "DocumentMoniker": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmDangKyChuTro.cs",
+              "RelativeDocumentMoniker": "QuanLyPhongTro\\Forms\\FrmDangKyChuTro.cs",
+              "ToolTip": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmDangKyChuTro.cs",
+              "RelativeToolTip": "QuanLyPhongTro\\Forms\\FrmDangKyChuTro.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAzwBEAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T08:35:18.08Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DuLieuMau.cs",
+              "DocumentMoniker": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\DuLieuMau.cs",
+              "RelativeDocumentMoniker": "QuanLyPhongTro\\Forms\\DuLieuMau.cs",
+              "ToolTip": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\DuLieuMau.cs",
+              "RelativeToolTip": "QuanLyPhongTro\\Forms\\DuLieuMau.cs",
+              "ViewState": "AgIAAIMAAAAAAAAAAAAgwIkAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T11:02:41.649Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "FrmNhaTro.cs",
+              "DocumentMoniker": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmNhaTro.cs",
+              "RelativeDocumentMoniker": "QuanLyPhongTro\\Forms\\FrmNhaTro.cs",
+              "ToolTip": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmNhaTro.cs",
+              "RelativeToolTip": "QuanLyPhongTro\\Forms\\FrmNhaTro.cs",
+              "ViewState": "AgIAALcAAAAAAAAAAAAgwLsAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T04:31:59.374Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FrmDangKyChuTro.cs [Design]",
+              "DocumentMoniker": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmDangKyChuTro.cs",
+              "RelativeDocumentMoniker": "QuanLyPhongTro\\Forms\\FrmDangKyChuTro.cs",
+              "ToolTip": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmDangKyChuTro.cs [Design]",
+              "RelativeToolTip": "QuanLyPhongTro\\Forms\\FrmDangKyChuTro.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T04:24:04.736Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "FrmKhachThue.cs",
+              "DocumentMoniker": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmKhachThue.cs",
+              "RelativeDocumentMoniker": "QuanLyPhongTro\\Forms\\FrmKhachThue.cs",
+              "ToolTip": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmKhachThue.cs",
+              "RelativeToolTip": "QuanLyPhongTro\\Forms\\FrmKhachThue.cs",
+              "ViewState": "AgIAAKUAAAAAAAAAAAAYwLAAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T10:56:41.308Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
+              "Title": "FrmHopDong.cs",
+              "DocumentMoniker": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmHopDong.cs",
+              "RelativeDocumentMoniker": "QuanLyPhongTro\\Forms\\FrmHopDong.cs",
+              "ToolTip": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmHopDong.cs",
+              "RelativeToolTip": "QuanLyPhongTro\\Forms\\FrmHopDong.cs",
+              "ViewState": "AgIAAFQBAAAAAAAAAAA3wGcBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T11:08:21.513Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "FrmMain.cs",
+              "DocumentMoniker": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmMain.cs",
+              "RelativeDocumentMoniker": "QuanLyPhongTro\\Forms\\FrmMain.cs",
+              "ToolTip": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmMain.cs",
+              "RelativeToolTip": "QuanLyPhongTro\\Forms\\FrmMain.cs",
+              "ViewState": "AgIAAG4AAAAAAAAAAAAgwHkAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T04:31:44.694Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "FrmPhong.cs",
+              "DocumentMoniker": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmPhong.cs",
+              "RelativeDocumentMoniker": "QuanLyPhongTro\\Forms\\FrmPhong.cs",
+              "ToolTip": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmPhong.cs",
+              "RelativeToolTip": "QuanLyPhongTro\\Forms\\FrmPhong.cs",
+              "ViewState": "AgIAAG0AAAAAAAAAAAAqwHgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T10:56:09.973Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "FrmKhachThue.cs [Design]",
+              "DocumentMoniker": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmKhachThue.cs",
+              "RelativeDocumentMoniker": "QuanLyPhongTro\\Forms\\FrmKhachThue.cs",
+              "ToolTip": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmKhachThue.cs [Design]",
+              "RelativeToolTip": "QuanLyPhongTro\\Forms\\FrmKhachThue.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T10:56:39.356Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
               "Title": "FrmTimPhong.resx",
               "DocumentMoniker": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmTimPhong.resx",
               "RelativeDocumentMoniker": "QuanLyPhongTro\\Forms\\FrmTimPhong.resx",
               "ToolTip": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmTimPhong.resx",
               "RelativeToolTip": "QuanLyPhongTro\\Forms\\FrmTimPhong.resx",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
-              "WhenOpened": "2026-11-22T07:52:03.156Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Program.cs",
-              "RelativeDocumentMoniker": "QuanLyPhongTro\\Program.cs",
-              "ToolTip": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Program.cs",
-              "RelativeToolTip": "QuanLyPhongTro\\Program.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAAwAkAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T07:50:52.036Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "FrmTimPhong.cs",
-              "DocumentMoniker": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmTimPhong.cs",
-              "RelativeDocumentMoniker": "QuanLyPhongTro\\Forms\\FrmTimPhong.cs",
-              "ToolTip": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmTimPhong.cs",
-              "RelativeToolTip": "QuanLyPhongTro\\Forms\\FrmTimPhong.cs",
-              "ViewState": "AgIAAC4AAAAAAAAAAAAQwFcAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T07:26:18.927Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "FrmLogin.cs [Design]",
-              "DocumentMoniker": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmLogin.cs",
-              "RelativeDocumentMoniker": "QuanLyPhongTro\\Forms\\FrmLogin.cs",
-              "ToolTip": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\Forms\\FrmLogin.cs [Design]",
-              "RelativeToolTip": "QuanLyPhongTro\\Forms\\FrmLogin.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T03:22:44.732Z",
-              "EditorCaption": " [Design]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Db.cs",
-              "DocumentMoniker": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\DAL\\Db.cs",
-              "RelativeDocumentMoniker": "QuanLyPhongTro\\DAL\\Db.cs",
-              "ToolTip": "D:\\Foundational_course_project\\dacsn-65134298-QuanLyPhongTro\\QuanLyPhongTro\\DAL\\Db.cs",
-              "RelativeToolTip": "QuanLyPhongTro\\DAL\\Db.cs",
-              "ViewState": "AgIAABwAAAAAAAAAAAAkwCkAAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T02:38:24.074Z"
+              "WhenOpened": "2026-11-22T07:52:03.156Z"
             }
           ]
         }

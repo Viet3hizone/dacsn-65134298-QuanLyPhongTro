@@ -18,7 +18,6 @@ public class FrmChiTietNhaTro : Form
             Text = $"Nhà trọ: {k.TenNhaTro}\nChủ trọ: {k.ChuTro}    |    Liên hệ: {k.Sdt}\nĐịa chỉ: {k.DiaChi}"
         };
         var grid = Ui.NewGrid();
-        Ui.Col(grid, "MaPhong", "Mã phòng", 12);
         Ui.Col(grid, "TenPhong", "Tên phòng", 20);
         Ui.Col(grid, "DienTich", "Diện tích (m²)", 14, "0.##");
         Ui.Col(grid, "GiaThue", "Giá thuê (đ)", 18, "N0");

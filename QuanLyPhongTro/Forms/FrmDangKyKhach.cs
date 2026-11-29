@@ -23,15 +23,18 @@ public class FrmDangKyKhach : Form
 
         var title = new Label { Text = "ĐĂNG KÝ NGƯỜI THUÊ", Dock = DockStyle.Top, Height = 56, TextAlign = ContentAlignment.MiddleCenter, Font = Ui.Title };
         var t = Ui.FormTable(5);
-        Ui.Field(t, "Họ và tên", txtHoTen, 0, 0);       Ui.Field(t, "Ngày sinh", dtpNgaySinh, 2, 0);
-        Ui.Field(t, "Số điện thoại", txtSdt, 0, 1);     Ui.Field(t, "CCCD", txtCccd, 2, 1);
-        Ui.Field(t, "Quê quán", txtQue, 0, 2);          Ui.Field(t, "Mã phòng (chủ trọ cấp)", txtMaPhong, 2, 2);
+        Ui.Field(t, "Họ và tên", txtHoTen, 0, 0); Ui.Field(t, "Ngày sinh", dtpNgaySinh, 2, 0);
+        Ui.Field(t, "Số điện thoại", txtSdt, 0, 1); Ui.Field(t, "CCCD", txtCccd, 2, 1);
+        Ui.Field(t, "Quê quán", txtQue, 0, 2); Ui.Field(t, "Mã phòng (chủ trọ cấp)", txtMaPhong, 2, 2);
         Ui.Field(t, "Tên đăng nhập", txtUser, 0, 3);
-        Ui.Field(t, "Mật khẩu", txtPass, 0, 4);         Ui.Field(t, "Nhập lại mật khẩu", txtPass2, 2, 4);
+        Ui.Field(t, "Mật khẩu", txtPass, 0, 4); Ui.Field(t, "Nhập lại mật khẩu", txtPass2, 2, 4);
 
         var note = new Label
         {
-            Dock = DockStyle.Top, Height = 30, Padding = new Padding(12, 6, 0, 0), ForeColor = Color.Gray,
+            Dock = DockStyle.Top,
+            Height = 30,
+            Padding = new Padding(12, 6, 0, 0),
+            ForeColor = Color.Gray,
             Text = "Tài khoản được kích hoạt sau khi chủ trọ xác nhận. Nếu mã phòng trùng nhiều chủ trọ, nhập dạng CT0001-P101."
         };
         var btnDK = new Button { Text = "Đăng ký", Size = new Size(130, 38), Location = new Point(250, 315) };
@@ -60,7 +63,10 @@ public class FrmDangKyKhach : Form
         {
             var k = new KhachThue
             {
-                HoTen = ten, SDT = sdt, SoCCCD = cccd, NgaySinh = dtpNgaySinh.Value.Date,
+                HoTen = ten,
+                SDT = sdt,
+                SoCCCD = cccd,
+                NgaySinh = dtpNgaySinh.Value.Date,
                 QueQuan = string.IsNullOrWhiteSpace(txtQue.Text) ? null : txtQue.Text.Trim()
             };
             string salt = PasswordHasher.NewSalt();

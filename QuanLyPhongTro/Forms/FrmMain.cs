@@ -6,10 +6,13 @@ namespace QuanLyPhongTro.Forms;
 public class FrmMain : Form
 {
     public bool DangXuat { get; private set; }
-    readonly Panel content = new() { Dock = DockStyle.Fill };
+    readonly Panel content = new() { Dock = DockStyle.Fill, BackColor = Theme.Nen };
     readonly List<Button> navButtons = new();
-    static readonly Color MauThuong = Color.FromArgb(243, 244, 246);
-    static readonly Color MauChon = Color.FromArgb(191, 219, 254);
+
+    static readonly Font FontMenu = new("Segoe UI", 12);
+    static readonly Font FontMenuChon = new("Segoe UI", 12, FontStyle.Bold);
+    static readonly Color MauHover = Color.FromArgb(46, 110, 186);
+    static readonly Color MauDangXuat = Color.FromArgb(24, 72, 132);
 
     public FrmMain()
     {
@@ -21,33 +24,30 @@ public class FrmMain : Form
 
         var header = new Label
         {
-            Dock = DockStyle.Top, Height = 52, TextAlign = ContentAlignment.MiddleLeft, Padding = new Padding(16, 0, 0, 0),
-            BackColor = Color.FromArgb(37, 99, 235), ForeColor = Color.White, Font = new Font("Segoe UI", 13, FontStyle.Bold),
+            Dock = DockStyle.Top,
+            Height = 44,
+            TextAlign = ContentAlignment.MiddleLeft,
+            Padding = new Padding(20, 0, 0, 0),
+            BackColor = Theme.Chinh,
+            ForeColor = Color.White,
+            Font = new Font("Segoe UI", 11),
             Text = chu ? $"Quản Lý Phòng Trọ - Chủ trọ: {Session.HoTen}" : $"Quản Lý Phòng Trọ - Người thuê: {Session.HoTen}"
         };
-        var side = new Panel { Dock = DockStyle.Left, Width = 230, BackColor = MauThuong };
+        var side = new Panel { Dock = DockStyle.Left, Width = 250, BackColor = Theme.Chinh };
 
         var items = chu ? MenuChuTro() : MenuKhach();
         // Dock=Top: control add sau nằm trên cùng, nên add ngược để mục đầu ở trên
         for (int i = items.Count - 1; i >= 0; i--)
         {
             var (text, make) = items[i];
-            var b = new Button
-            {
-                Text = "   " + text, Dock = DockStyle.Top, Height = 46, FlatStyle = FlatStyle.Flat,
-                TextAlign = ContentAlignment.MiddleLeft, BackColor = MauThuong
-            };
-            b.FlatAppearance.BorderSize = 0;
+            var b = NutMenu(text, Theme.Chinh);
             b.Click += (_, _) => Mo(b, make);
             navButtons.Insert(0, b);
             side.Controls.Add(b);
         }
-        var btnOut = new Button
-        {
-            Text = "   Đăng xuất", Dock = DockStyle.Bottom, Height = 46, FlatStyle = FlatStyle.Flat,
-            TextAlign = ContentAlignment.MiddleLeft, BackColor = Color.FromArgb(254, 226, 226)
-        };
-        btnOut.FlatAppearance.BorderSize = 0;
+
+        var btnOut = NutMenu("Đăng xuất", MauDangXuat);
+        btnOut.Dock = DockStyle.Bottom;
         btnOut.Click += (_, _) => { if (Ui.Hoi("Đăng xuất khỏi hệ thống?")) { DangXuat = true; Close(); } };
         side.Controls.Add(btnOut);
 
@@ -55,12 +55,46 @@ public class FrmMain : Form
         Load += (_, _) => { if (navButtons.Count > 0) navButtons[0].PerformClick(); };
     }
 
+    /// <summary>Nút menu phẳng chữ trắng. UseMnemonic=false để dấu & (Dịch vụ &amp; đơn giá) không bị nuốt.</summary>
+    static Button NutMenu(string text, Color nen)
+    {
+        var b = new Button
+        {
+            Text = text,
+            Dock = DockStyle.Top,
+            Height = 50,
+            FlatStyle = FlatStyle.Flat,
+            TextAlign = ContentAlignment.MiddleLeft,
+            Padding = new Padding(20, 0, 0, 0),
+            UseMnemonic = false,
+            TabStop = false,
+            Cursor = Cursors.Hand,
+            Font = FontMenu,
+            BackColor = nen,
+            ForeColor = Color.White
+        };
+        b.FlatAppearance.BorderSize = 0;
+        b.FlatAppearance.MouseOverBackColor = MauHover;
+        b.FlatAppearance.MouseDownBackColor = MauHover;
+        return b;
+    }
+
+    /// <summary>Mục đang chọn: nền trắng, chữ xanh đậm. Mục khác: nền xanh, chữ trắng.</summary>
+    static void Chon(Button b, bool chon)
+    {
+        b.BackColor = chon ? Color.White : Theme.Chinh;
+        b.ForeColor = chon ? Theme.Chinh : Color.White;
+        b.Font = chon ? FontMenuChon : FontMenu;
+        b.FlatAppearance.MouseOverBackColor = chon ? Color.White : MauHover;
+        b.FlatAppearance.MouseDownBackColor = chon ? Color.White : MauHover;
+    }
+
     static List<(string, Func<Form>)> MenuChuTro() => new()
     {
         ("Thông tin nhà trọ", () => new FrmNhaTro()),
         ("Quản lý phòng", () => new FrmPhong()),
         ("Khách thuê", () => new FrmKhachThue()),
-        ("Hợp đồng thuê", () => new FrmTamThoi("Hợp đồng thuê", "Sẽ làm ở Tuần 4 (tiếp theo)")),
+        ("Hợp đồng thuê", () => new FrmHopDong()),
         ("Dịch vụ & đơn giá", () => new FrmTamThoi("Dịch vụ & đơn giá", "Sẽ làm ở Tuần 4 (tiếp theo)")),
         ("Chỉ số điện nước", () => new FrmTamThoi("Chỉ số điện nước", "Sẽ làm ở Tuần 5")),
         ("Lập hóa đơn", () => new FrmTamThoi("Lập hóa đơn", "Sẽ làm ở Tuần 5")),
@@ -77,8 +111,8 @@ public class FrmMain : Form
 
     void Mo(Button b, Func<Form> make)
     {
-        foreach (var n in navButtons) n.BackColor = MauThuong;
-        b.BackColor = MauChon;
+        foreach (var n in navButtons) Chon(n, false);
+        Chon(b, true);
         var cu = content.Controls.OfType<Form>().ToList();
         content.Controls.Clear();
         foreach (var f in cu) f.Dispose();
@@ -86,6 +120,7 @@ public class FrmMain : Form
         var form = make();
         form.TopLevel = false;
         form.FormBorderStyle = FormBorderStyle.None;
+        form.BackColor = Theme.Nen;     // mọi form con dùng chung nền xám nhạt như mockup
         form.Dock = DockStyle.Fill;
         content.Controls.Add(form);
         form.Show();

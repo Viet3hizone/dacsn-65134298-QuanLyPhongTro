@@ -38,6 +38,18 @@ D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\bin\
 D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\bin\Debug\net8.0-windows\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
 D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\System.Runtime.Caching.dll
 D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.csproj.AssemblyReference.cache
+D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.Forms.FrmChiTietNhaTro.resources
+D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.Forms.FrmDangKyChuTro.resources
+D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.Forms.FrmDangKyKhach.resources
+D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.Forms.FrmHopDong.resources
+D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.Forms.FrmKhachThue.resources
+D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.Forms.FrmLogin.resources
+D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.Forms.FrmMain.resources
+D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.Forms.FrmNhaTro.resources
+D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.Forms.FrmPhong.resources
+D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.Forms.FrmTamThoi.resources
+D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.Forms.FrmTimPhong.resources
+D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.csproj.GenerateResource.cache
 D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.GeneratedMSBuildEditorConfig.editorconfig
 D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.AssemblyInfoInputs.cache
 D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.AssemblyInfo.cs
@@ -49,7 +61,3 @@ D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\
 D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.pdb
 D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.genruntimeconfig.cache
 D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\ref\QuanLyPhongTro.dll
-D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.Forms.FrmLogin.resources
-D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.Forms.FrmMain.resources
-D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.csproj.GenerateResource.cache
-D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.Forms.FrmTimPhong.resources

@@ -1,6 +1,7 @@
 using QuanLyPhongTro.DAL;
 using QuanLyPhongTro.Models;
 using QuanLyPhongTro.Services;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 
 namespace QuanLyPhongTro.Forms;
 
@@ -10,16 +11,36 @@ public class FrmKhachThue : Form
     const string MatKhauMacDinh = "123456";
 
     readonly DataGridView grid = Ui.NewGrid();
-    readonly TextBox txtTim = new() { Width = 260 };
+    readonly TextBox txtTim = new() { Width = 260, Font = new Font("Segoe UI", 11), Margin = new Padding(0, 6, 8, 0) };
     readonly TextBox txtHoTen = new(), txtSdt = new(), txtCccd = new(), txtQue = new(), txtUser = new(), txtPass = new();
-    readonly DateTimePicker dtpNgay = new() { Format = DateTimePickerFormat.Short, ShowCheckBox = true, MaxDate = DateTime.Today };
+    readonly DateTimePicker dtpNgay = new()
+    {
+        Format = DateTimePickerFormat.Custom,
+        CustomFormat = "dd/MM/yyyy",
+        ShowCheckBox = true,
+        MaxDate = DateTime.Today
+    };
     readonly ComboBox cboPhong = new() { DropDownStyle = ComboBoxStyle.DropDownList };
 
     public FrmKhachThue()
     {
         Text = "Khách thuê";
-        Font = Ui.Base;
+        Font = Theme.Co;
+        BackColor = Theme.Nen;
 
+        var title = new Label
+        {
+            Text = "Khách thuê",
+            Dock = DockStyle.Top,
+            Height = 64,
+            Padding = new Padding(30, 14, 0, 0),
+            Font = new Font("Segoe UI", 18, FontStyle.Bold),
+            ForeColor = Theme.Chinh
+        };
+
+        // Bảng
+        Theme.StyleGrid(grid);
+        grid.RowTemplate.Height = 46;
         Ui.Col(grid, "HoTen", "Họ tên", 20);
         Ui.Col(grid, "SoCCCD", "CCCD", 14);
         Ui.Col(grid, "SDT", "Số điện thoại", 12);
@@ -29,30 +50,44 @@ public class FrmKhachThue : Form
         Ui.Col(grid, "TenDangNhap", "Tài khoản", 12);
         Ui.Col(grid, "TrangThaiText", "Trạng thái", 12);
 
-        var top = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 46, Padding = new Padding(8, 8, 0, 0) };
-        var btnTim = Ui.Btn("Tìm", 70);
-        top.Controls.AddRange(new Control[] {
-            new Label { Text = "Tìm (tên / CCCD / SĐT / phòng):", AutoSize = true, Margin = new Padding(0, 6, 4, 0) }, txtTim, btnTim });
-
-        var form = Ui.FormTable(4, 38);
-        Ui.Field(form, "Họ và tên", txtHoTen, 0, 0);      Ui.Field(form, "Ngày sinh", dtpNgay, 2, 0);
-        Ui.Field(form, "Số điện thoại", txtSdt, 0, 1);    Ui.Field(form, "CCCD", txtCccd, 2, 1);
-        Ui.Field(form, "Quê quán", txtQue, 0, 2);         Ui.Field(form, "Phòng", cboPhong, 2, 2);
-        Ui.Field(form, "Tên đăng nhập", txtUser, 0, 3);   Ui.Field(form, "Mật khẩu", txtPass, 2, 3);
-
-        var hint = new Label
+        // Thẻ nhập liệu: nhãn nằm trên ô nhập, 4 cột x 2 hàng (Dock=Top nên add từ dưới lên)
+        var card = Cards.The(Padding.Empty);
+        card.Dock = DockStyle.Top; card.Height = 224;
+        card.Controls.Add(new Label
         {
-            Dock = DockStyle.Top, Height = 44, ForeColor = Color.Gray, Padding = new Padding(10, 2, 0, 0),
+            Dock = DockStyle.Top,
+            Height = 44,
+            ForeColor = Theme.ChuPhu,
+            Padding = new Padding(0, 6, 0, 0),
             Text = "Tên đăng nhập / mật khẩu chỉ dùng khi bấm Thêm (để trống = SĐT / 123456). Bấm Làm mới để nhập khách mới.\n" +
                    "Khách tự đăng ký sẽ ở trạng thái \"Chờ xác nhận\" - chọn dòng đó và bấm Duyệt để kích hoạt."
-        };
+        });
+        card.Controls.Add(Cards.Luoi(4,
+            Cards.Truong("Quê quán", txtQue), Cards.Truong("Phòng", cboPhong),
+            Cards.Truong("Tên đăng nhập", txtUser), Cards.Truong("Mật khẩu", txtPass)));
+        card.Controls.Add(Cards.Luoi(4,
+            Cards.Truong("Họ và tên", txtHoTen), Cards.Truong("Ngày sinh", dtpNgay),
+            Cards.Truong("Số điện thoại", txtSdt), Cards.Truong("CCCD", txtCccd)));
 
-        var btns = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 50, Padding = new Padding(8, 4, 0, 0) };
-        var btnThem = Ui.Btn("Thêm", 80); var btnSua = Ui.Btn("Sửa", 80); var btnXoa = Ui.Btn("Xóa", 80);
-        var btnDuyet = Ui.Btn("Duyệt", 90); var btnMoi = Ui.Btn("Làm mới", 90);
-        btns.Controls.AddRange(new Control[] { btnThem, btnSua, btnXoa, btnDuyet, btnMoi });
+        // Thanh công cụ: nút bên trái, tìm kiếm bên phải
+        var btnThem = Cards.NutCongCu("Thêm"); var btnSua = Cards.NutCongCu("Sửa"); var btnXoa = Cards.NutCongCu("Xóa");
+        var btnDuyet = Cards.NutCongCu("Duyệt"); var btnMoi = Cards.NutCongCu("Làm mới", 100);
+        var lblTim = new Label { Text = "Tìm (tên / CCCD / SĐT / phòng):", AutoSize = true, Margin = new Padding(0, 10, 8, 0) };
+        var btnTim = Cards.NutCongCu("Tìm", 70); btnTim.Margin = Padding.Empty;
+        var toolbar = Cards.ThanhCongCu(
+            new Control[] { btnThem, btnSua, btnXoa, btnDuyet, btnMoi },
+            new Control[] { lblTim, txtTim, btnTim });
+        toolbar.Padding = new Padding(0, 8, 0, 4);
+        toolbar.Height = 60;
 
-        Controls.Add(grid); Controls.Add(hint); Controls.Add(btns); Controls.Add(form); Controls.Add(top);
+        // Thân trang có lề 30px: bảng (Fill) add trước, rồi thanh công cụ, khoảng cách, thẻ nhập liệu
+        var body = new Panel { Dock = DockStyle.Fill, Padding = new Padding(30, 0, 30, 20) };
+        body.Controls.Add(grid);
+        body.Controls.Add(toolbar);
+        body.Controls.Add(new Panel { Dock = DockStyle.Top, Height = 12 });
+        body.Controls.Add(card);
+
+        Controls.Add(body); Controls.Add(title);
 
         Load += (_, _) => { LoadPhong(); LoadData(); };
         grid.SelectionChanged += (_, _) => ShowSelected();

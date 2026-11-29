@@ -5,42 +5,51 @@ namespace QuanLyPhongTro.Forms;
 
 public class FrmLogin : Form
 {
-    readonly TextBox txtUser = new();
-    readonly TextBox txtPass = new() { UseSystemPasswordChar = true };
+    readonly TextBox txtUser = new() { Width = 360, Font = new Font("Segoe UI", 12) };
+    readonly TextBox txtPass = new() { Width = 360, Font = new Font("Segoe UI", 12), UseSystemPasswordChar = true };
     readonly RadioButton rdoChu = new() { Text = "Chủ trọ", Checked = true, AutoSize = true };
     readonly RadioButton rdoKhach = new() { Text = "Người thuê", AutoSize = true };
 
     public FrmLogin()
     {
         Text = "Đăng nhập hệ thống - Quản Lý Phòng Trọ";
-        ClientSize = new Size(420, 310);
+        Font = Theme.Co;
+        BackColor = Theme.Nen;
+        ClientSize = new Size(520, 400);
         StartPosition = FormStartPosition.CenterParent;
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false; MinimizeBox = false;
-        Font = Ui.Base;
 
+        const int X = 80;   // lề trái của các ô nhập (520 - 360) / 2
+
+        // Tiêu đề xanh, căn giữa
         var title = new Label
         {
-            Text = "QUẢN LÝ PHÒNG TRỌ", Dock = DockStyle.Top, Height = 70,
-            TextAlign = ContentAlignment.MiddleCenter, Font = Ui.Title
+            Text = "QUẢN LÝ PHÒNG TRỌ",
+            AutoSize = false,
+            TextAlign = ContentAlignment.MiddleCenter,
+            Location = new Point(0, 30),
+            Size = new Size(ClientSize.Width, 56),
+            Font = new Font("Segoe UI", 20, FontStyle.Bold),
+            ForeColor = Theme.Chinh
         };
 
-        var t = new TableLayoutPanel { Dock = DockStyle.Top, Height = 135, ColumnCount = 2, RowCount = 3, Padding = new Padding(25, 5, 25, 0) };
-        t.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 32));
-        t.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 68));
-        for (int i = 0; i < 3; i++) t.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
-        txtUser.Dock = DockStyle.Fill; txtPass.Dock = DockStyle.Fill;
-        var flow = new FlowLayoutPanel { Dock = DockStyle.Fill };
-        flow.Controls.Add(rdoChu); flow.Controls.Add(rdoKhach);
-        t.Controls.Add(new Label { Text = "Tên đăng nhập", Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }, 0, 0);
-        t.Controls.Add(txtUser, 1, 0);
-        t.Controls.Add(new Label { Text = "Mật khẩu", Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }, 0, 1);
-        t.Controls.Add(txtPass, 1, 1);
-        t.Controls.Add(new Label { Text = "Vai trò", Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }, 0, 2);
-        t.Controls.Add(flow, 1, 2);
+        // Nhãn nằm TRÊN ô nhập (không bị cắt chữ như bản cũ)
+        var lblUser = new Label { Text = "Tên đăng nhập", AutoSize = true, Location = new Point(X, 104) };
+        txtUser.Location = new Point(X, 130);
+        var lblPass = new Label { Text = "Mật khẩu", AutoSize = true, Location = new Point(X, 180) };
+        txtPass.Location = new Point(X, 206);
 
-        var btnLogin = new Button { Text = "Đăng nhập", Size = new Size(130, 38), Location = new Point(70, 242) };
-        var btnDangKy = new Button { Text = "Đăng ký", Size = new Size(130, 38), Location = new Point(215, 242) };
+        // Vai trò nằm cùng một hàng
+        var lblRole = new Label { Text = "Vai trò:", AutoSize = true, Location = new Point(X, 262) };
+        rdoChu.Location = new Point(X + 70, 260);
+        rdoKhach.Location = new Point(X + 175, 260);
+
+        // Hai nút cùng cỡ, căn giữa
+        var btnLogin = new Button { Text = "Đăng nhập", Size = new Size(150, 46), Location = new Point(102, 318) };
+        var btnDangKy = new Button { Text = "Đăng ký", Size = new Size(150, 46), Location = new Point(267, 318) };
+        Theme.NutChinh(btnLogin); Theme.NutPhu(btnDangKy);
+
         btnLogin.Click += (_, _) => DoLogin();
         btnDangKy.Click += (_, _) =>
         {
@@ -48,8 +57,8 @@ public class FrmLogin : Form
             f.ShowDialog(this);
         };
 
-        Controls.Add(btnLogin); Controls.Add(btnDangKy);
-        Controls.Add(t); Controls.Add(title);
+        Controls.AddRange(new Control[] {
+            title, lblUser, txtUser, lblPass, txtPass, lblRole, rdoChu, rdoKhach, btnLogin, btnDangKy });
         AcceptButton = btnLogin;
     }
 

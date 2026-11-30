@@ -25,7 +25,8 @@ public static class AuthService
         {
             var c = AuthDAL.LayChuTro(tk.Id);
             if (c == null) { loi = "Không tìm thấy hồ sơ chủ trọ của tài khoản này."; return false; }
-            Session.ChuTroId = c.Value.Id; Session.HoTen = c.Value.HoTen; Session.NhaTroId = c.Value.NhaTroId;
+            Session.ChuTroId = c.Value.Id; Session.HoTen = c.Value.HoTen;
+            Session.NhaTroId = c.Value.NhaTroId; Session.MaChuTro = c.Value.MaChuTro;
         }
         else
         {

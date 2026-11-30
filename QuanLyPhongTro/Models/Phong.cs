@@ -25,7 +25,12 @@ public class Phong
     public int SoNguoiToiDa { get; set; } = 2;
     public string? TienNghi { get; set; }
     public string? NguoiThue { get; set; }
+    /// <summary>Khách đã gửi yêu cầu thuê phòng này (chờ duyệt, hoặc đã duyệt nhưng chưa ký hợp đồng). Chỉ có khi nạp từ PhongDAL.GetAll.</summary>
+    public string? YeuCauThue { get; set; }
+    public string MaChuTro { get; set; } = "";
 
+    /// <summary>Mã khách nhập khi đăng ký: MaChuTro+MaPhong, ví dụ CT0001+P101.</summary>
+    public string MaDangKy => MaChuTro.Length == 0 ? MaPhong : $"{MaChuTro}+{MaPhong}";
     public string TrangThaiText => TrangThaiPhong.Text(TrangThai);
     public override string ToString() => Id == 0 ? MaPhong : $"{MaPhong} - {TenPhong}";
 }

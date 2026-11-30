@@ -1,4 +1,3 @@
-using Microsoft.Data.SqlClient;
 using QuanLyPhongTro.Models;
 using static QuanLyPhongTro.DAL.Db;
 
@@ -21,14 +20,14 @@ public static class AuthDAL
         };
     }
 
-    public static (int Id, string HoTen, int NhaTroId)? LayChuTro(int taiKhoanId)
+    public static (int Id, string HoTen, int NhaTroId, string MaChuTro)? LayChuTro(int taiKhoanId)
     {
-        var dt = Query(@"SELECT c.Id, c.HoTen,
+        var dt = Query(@"SELECT c.Id, c.HoTen, c.MaChuTro,
                 ISNULL((SELECT TOP 1 n.Id FROM NhaTro n WHERE n.ChuTroId = c.Id ORDER BY n.Id), 0) AS NhaTroId
             FROM ChuTro c WHERE c.TaiKhoanId=@t", P("@t", taiKhoanId));
         if (dt.Rows.Count == 0) return null;
         var r = dt.Rows[0];
-        return ((int)r["Id"], (string)r["HoTen"], (int)r["NhaTroId"]);
+        return ((int)r["Id"], (string)r["HoTen"], (int)r["NhaTroId"], (string)r["MaChuTro"]);
     }
 
     public static (int Id, string HoTen, string TrangThai)? LayKhach(int taiKhoanId)
@@ -66,23 +65,31 @@ public static class AuthDAL
         catch { tx.Rollback(); throw; }
     }
 
-    /// <summary>Người thuê tự đăng ký bằng mã phòng. Trả về thông báo lỗi, hoặc null nếu thành công (chờ chủ trọ xác nhận).</summary>
-    public static string? DangKyKhach(KhachThue k, string maPhongNhap, string user, string hash, string salt)
+    /// <summary>Khách đăng ký bằng mã "MaChuTro+MaPhong" (vd CT0001+P101). Trả về lỗi, hoặc null nếu thành công.</summary>
+    public static string? DangKyKhach(KhachThue k, string maDangKy, string user, string hash, string salt)
     {
-        // Cho phép nhập "P101" hoặc "CT0001-P101" (khi trùng mã phòng giữa nhiều chủ trọ)
-        string? mct = null;
-        string ma = maPhongNhap.Trim();
-        int i = ma.IndexOf('-');
-        if (i > 0) { mct = ma[..i].Trim().ToUpper(); ma = ma[(i + 1)..].Trim(); }
+        var phan = maDangKy.Trim().Split(new[] { '+', '-' }, 2);
+        string mct = phan[0].Trim(), ma = phan.Length > 1 ? phan[1].Trim() : "";
+        if (mct.Length == 0 || ma.Length == 0)
+            return "Mã đăng ký phải gồm mã chủ trọ và mã phòng, ví dụ CT0001+P101.";
 
-        var dt = Query(@"SELECT p.ChuTroId, p.MaPhong FROM Phong p JOIN ChuTro c ON c.Id = p.ChuTroId
-                         WHERE p.MaPhong=@ma AND (@mct IS NULL OR c.MaChuTro=@mct)",
-            P("@ma", ma), P("@mct", mct));
-        if (dt.Rows.Count == 0) return "Không tìm thấy mã phòng này. Hãy kiểm tra lại với chủ trọ.";
-        if (dt.Rows.Count > 1) return "Mã phòng này trùng ở nhiều chủ trọ. Hãy nhập kèm mã chủ trọ, ví dụ CT0001-P101.";
+        var dt = Query(@"SELECT p.ChuTroId, p.MaPhong, p.TrangThai FROM Phong p
+                         JOIN ChuTro c ON c.Id = p.ChuTroId
+                         WHERE c.MaChuTro=@mct AND p.MaPhong=@ma",
+            P("@mct", mct), P("@ma", ma));
 
-        k.ChuTroId = (int)dt.Rows[0]["ChuTroId"];
-        k.MaPhongDangKy = (string)dt.Rows[0]["MaPhong"];
+        if (dt.Rows.Count == 0)
+        {
+            bool coChu = Convert.ToInt32(Scalar("SELECT COUNT(*) FROM ChuTro WHERE MaChuTro=@mct", P("@mct", mct))) > 0;
+            return coChu ? $"Chủ trọ {mct} không có phòng {ma}. Hãy kiểm tra lại mã phòng."
+                         : $"Không tìm thấy chủ trọ có mã {mct}.";
+        }
+
+        var r = dt.Rows[0];
+        if ((string)r["TrangThai"] != "Trong") return "Phòng này hiện không còn trống nên chưa thể đăng ký.";
+
+        k.ChuTroId = (int)r["ChuTroId"];
+        k.MaPhongDangKy = (string)r["MaPhong"];
         k.TrangThai = "ChoDuyet";
         KhachDAL.Insert(k, user, hash, salt);
         return null;

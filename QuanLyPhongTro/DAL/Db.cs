@@ -6,8 +6,7 @@ namespace QuanLyPhongTro.DAL;
 /// <summary>Lớp kết nối SQL Server dùng chung (ADO.NET).</summary>
 public static class Db
 {
-    // Server=MSI là tên máy của em (xem trong SSMS). Đổi nếu chạy ở máy khác.
-    public static string ConnectionString =
+       public static string ConnectionString =
         @"Server=MSI;Database=QuanLyPhongTro;Trusted_Connection=True;TrustServerCertificate=True;";
 
     public static SqlConnection GetConnection() => new(ConnectionString);
@@ -19,8 +18,9 @@ public static class Db
         using var conn = GetConnection();
         using var cmd = new SqlCommand(sql, conn);
         cmd.Parameters.AddRange(ps);
+        using var da = new SqlDataAdapter(cmd);
         var dt = new DataTable();
-        new SqlDataAdapter(cmd).Fill(dt);
+        da.Fill(dt);
         return dt;
     }
 

@@ -9,6 +9,7 @@ namespace QuanLyPhongTro.Forms;
 public class FrmNhaTro : Form
 {
     readonly TextBox txtTen = new(), txtDiaChi = new(), txtSdt = new(), txtMoTa = new();
+    readonly TextBox txtMaChu = new() { ReadOnly = true };
     readonly ComboBox cboTinh = new() { DropDownStyle = ComboBoxStyle.DropDown };
     readonly ComboBox cboHuyen = new() { DropDownStyle = ComboBoxStyle.DropDown };
     NhaTro? nhaTro;
@@ -45,6 +46,7 @@ public class FrmNhaTro : Form
         tinhHuyen.Controls.Add(pTinh, 0, 0); tinhHuyen.Controls.Add(pHuyen, 1, 0);
         left.Controls.Add(tinhHuyen);
         left.Controls.Add(Truong("Tên nhà trọ", txtTen));
+        left.Controls.Add(Truong("Mã chủ trọ (đưa cho khách khi đăng ký)", txtMaChu));
         left.Controls.Add(TieuDeThe("Thông tin nhà trọ"));
 
         // ===== Thẻ phải: Ảnh nhà trọ (giao diện sẵn, chức năng tải ảnh làm sau) =====
@@ -166,12 +168,13 @@ public class FrmNhaTro : Form
         return p;
     }
 
-    // ---------- Logic (giữ nguyên như bản cũ) ----------
+    // ---------- Logic ----------
 
     void Nap()
     {
         try
         {
+            txtMaChu.Text = Session.MaChuTro;
             cboTinh.Items.Clear(); cboHuyen.Items.Clear();
             cboTinh.Items.AddRange(NhaTroDAL.GetTinh().ToArray());
             cboHuyen.Items.AddRange(NhaTroDAL.GetHuyen(null).ToArray());

@@ -1,4 +1,5 @@
 using System.Globalization;
+using QuanLyPhongTro.Models;
 
 namespace QuanLyPhongTro.Forms;
 
@@ -12,27 +13,28 @@ public enum ChiTietChe
 /// <summary>
 /// Chi tiết hợp đồng: chỉ số điện nước đầu kỳ và đơn giá dịch vụ đã ký kết.
 /// Quy tắc: các giá trị này cố định trong thời hạn hợp đồng, chỉ được điều chỉnh khi hợp đồng hết hạn và gia hạn thêm.
+/// Form chỉ ghi vào đối tượng HopDong khi bấm OK; việc lưu xuống CSDL do FrmHopDong gọi HopDongDAL.
 /// </summary>
 public class FrmChiTietHopDong : Form
 {
     static readonly CultureInfo VN = new("vi-VN");
     const int CotDonGia = 3;
 
-    readonly HopDongMau hd;
+    readonly HopDong hd;
     readonly ChiTietChe che;
     readonly bool sua;                          // ô nào sửa được
-    readonly List<KhoanThuMau> ds;              // bản sao để sửa, chỉ ghi vào hợp đồng khi bấm OK
+    readonly List<KhoanThu> ds;                 // bản sao để sửa, chỉ ghi vào hợp đồng khi bấm OK
 
     readonly TextBox txtDien = new(), txtNuoc = new(), txtNgayChot = new() { ReadOnly = true };
     readonly NumericUpDown nudThang = new() { Minimum = 1, Maximum = 60, Value = 6 };
     readonly Label lblMoi = new() { Dock = DockStyle.Top, Height = 30, ForeColor = Theme.Chinh, Padding = new Padding(0, 6, 0, 0) };
     readonly DataGridView grid = Ui.NewGrid();
 
-    public FrmChiTietHopDong(HopDongMau hd, ChiTietChe che)
+    public FrmChiTietHopDong(HopDong hd, ChiTietChe che)
     {
         this.hd = hd; this.che = che;
         sua = che == ChiTietChe.Tao || (che == ChiTietChe.GiaHan && hd.HetHan);
-        ds = hd.KhoanThu.Select(k => new KhoanThuMau { Ten = k.Ten, PhamVi = k.PhamVi, DonVi = k.DonVi, DonGia = k.DonGia }).ToList();
+        ds = hd.KhoanThu.Select(k => new KhoanThu { Ten = k.Ten, PhamVi = k.PhamVi, DonVi = k.DonVi, DonGia = k.DonGia }).ToList();
 
         string tieuDe = che switch
         {
@@ -50,8 +52,12 @@ public class FrmChiTietHopDong : Form
 
         var title = new Label
         {
-            Text = tieuDe, Dock = DockStyle.Top, Height = 64, Padding = new Padding(30, 14, 0, 0),
-            Font = new Font("Segoe UI", 18, FontStyle.Bold), ForeColor = Theme.Chinh
+            Text = tieuDe,
+            Dock = DockStyle.Top,
+            Height = 64,
+            Padding = new Padding(30, 14, 0, 0),
+            Font = new Font("Segoe UI", 18, FontStyle.Bold),
+            ForeColor = Theme.Chinh
         };
 
         // ===== Thẻ A: chỉ số điện nước (+ số tháng gia hạn nếu đang gia hạn) =====
@@ -101,7 +107,10 @@ public class FrmChiTietHopDong : Form
 
         var note = new Label
         {
-            Text = GhiChu(), Dock = DockStyle.Bottom, Height = 60, ForeColor = sua ? Theme.Chinh : Theme.ChuPhu,
+            Text = GhiChu(),
+            Dock = DockStyle.Bottom,
+            Height = 60,
+            ForeColor = sua ? Theme.Chinh : Theme.ChuPhu,
             Padding = new Padding(0, 10, 0, 0)
         };
         var cardB = Cards.The(Padding.Empty);

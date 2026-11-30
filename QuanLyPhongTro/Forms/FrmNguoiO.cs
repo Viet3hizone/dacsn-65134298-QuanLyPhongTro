@@ -1,19 +1,23 @@
+using System.ComponentModel;
+using QuanLyPhongTro.Models;
 using QuanLyPhongTro.Services;
 
 namespace QuanLyPhongTro.Forms;
 
-/// <summary>Thêm / sửa người ở chung. Truyền null để thêm, truyền NguoiOMau để sửa (sửa trực tiếp khi bấm Lưu).</summary>
+/// <summary>Thêm / sửa người ở chung. Truyền null để thêm, truyền NguoiO để sửa (sửa trực tiếp khi bấm Lưu).</summary>
 public class FrmNguoiO : Form
 {
     readonly TextBox txtTen = new(), txtCccd = new(), txtSdt = new();
     readonly ComboBox cboQuanHe = new() { DropDownStyle = ComboBoxStyle.DropDown };
     readonly DateTimePicker dtpVao = new() { Format = DateTimePickerFormat.Custom, CustomFormat = "dd/MM/yyyy" };
-    readonly NguoiOMau? goc;
+    readonly NguoiO? goc;
     readonly List<string> cccdKhac;
 
-    public NguoiOMau? Ket { get; private set; }
+    [Browsable(false)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public NguoiO? Ket { get; private set; }
 
-    public FrmNguoiO(NguoiOMau? n, IEnumerable<string> cccdKhac)
+    public FrmNguoiO(NguoiO? n, IEnumerable<string> cccdKhac)
     {
         goc = n;
         this.cccdKhac = cccdKhac.ToList();
@@ -34,8 +38,12 @@ public class FrmNguoiO : Form
 
         var title = new Label
         {
-            Text = Text, Dock = DockStyle.Top, Height = 64, Padding = new Padding(30, 14, 0, 0),
-            Font = new Font("Segoe UI", 18, FontStyle.Bold), ForeColor = Theme.Chinh
+            Text = Text,
+            Dock = DockStyle.Top,
+            Height = 64,
+            Padding = new Padding(30, 14, 0, 0),
+            Font = new Font("Segoe UI", 18, FontStyle.Bold),
+            ForeColor = Theme.Chinh
         };
 
         // Thẻ nhập liệu (Dock=Top nên add từ dưới lên)
@@ -44,7 +52,10 @@ public class FrmNguoiO : Form
         card.Controls.Add(new Label
         {
             Text = "CCCD và số điện thoại có thể để trống (ví dụ trẻ em chưa có CCCD).",
-            Dock = DockStyle.Top, Height = 44, ForeColor = Theme.ChuPhu, Padding = new Padding(0, 6, 0, 0)
+            Dock = DockStyle.Top,
+            Height = 44,
+            ForeColor = Theme.ChuPhu,
+            Padding = new Padding(0, 6, 0, 0)
         });
         card.Controls.Add(Cards.Luoi(2, Cards.Truong("CCCD", txtCccd), Cards.Truong("Số điện thoại", txtSdt)));
         card.Controls.Add(Cards.Luoi(2, Cards.Truong("Quan hệ với người đại diện", cboQuanHe), Cards.Truong("Ngày vào ở", dtpVao)));
@@ -74,7 +85,7 @@ public class FrmNguoiO : Form
         if (cccd.Length > 0 && cccdKhac.Contains(cccd)) { Ui.Canh("CCCD này đã có trong hợp đồng."); return; }
         if (sdt.Length > 0 && !Validator.Sdt(sdt)) { Ui.Canh("Số điện thoại phải gồm 10 chữ số và bắt đầu bằng 0 (hoặc để trống)."); return; }
 
-        var n = goc ?? new NguoiOMau();
+        var n = goc ?? new NguoiO();
         n.HoTen = ten; n.QuanHe = qh;
         n.SoCCCD = cccd.Length == 0 ? null : cccd;
         n.SDT = sdt.Length == 0 ? null : sdt;

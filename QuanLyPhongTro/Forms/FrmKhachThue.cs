@@ -1,7 +1,6 @@
 using QuanLyPhongTro.DAL;
 using QuanLyPhongTro.Models;
 using QuanLyPhongTro.Services;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 
 namespace QuanLyPhongTro.Forms;
 
@@ -188,7 +187,29 @@ public class FrmKhachThue : Form
     {
         if (Current() is not KhachThue cur) { Ui.Canh("Hãy chọn một khách thuê trong danh sách."); return; }
         if (cur.TrangThai != "ChoDuyet") { Ui.Thong("Tài khoản này đã được kích hoạt."); return; }
-        try { KhachDAL.Duyet(cur.Id, Session.ChuTroId); LoadData(); Ui.Thong($"Đã kích hoạt tài khoản của {cur.HoTen}."); }
-        catch (Exception ex) { Ui.Loi(ex); }
+        try { KhachDAL.Duyet(cur.Id, Session.ChuTroId); LoadData(); }
+        catch (Exception ex) { Ui.Loi(ex); return; }
+        SauKhiDuyet(cur);
+    }
+
+    /// <summary>
+    /// Duyệt xong tài khoản thì phòng chưa biết gì (phòng chỉ có người thuê khi có hợp đồng).
+    /// Nên hỏi luôn: lập hợp đồng cho phòng khách đã đăng ký, mở sẵn màn Hợp đồng thuê với phòng và người đại diện đã chọn.
+    /// </summary>
+    void SauKhiDuyet(KhachThue k)
+    {
+        if (string.IsNullOrEmpty(k.MaPhongDangKy))
+        {
+            Ui.Thong($"Đã kích hoạt tài khoản của {k.HoTen}.\nKhách chưa có phòng đăng ký, hãy chọn phòng cho khách rồi lập hợp đồng ở mục Hợp đồng thuê.");
+            return;
+        }
+        if (!Ui.Hoi($"Đã kích hoạt tài khoản của {k.HoTen}.\n\nLập hợp đồng thuê phòng {k.MaPhongDangKy} cho khách này ngay bây giờ?\n" +
+                    "(Chọn Không thì phòng vẫn hiện khách này ở cột \"Yêu cầu thuê\" cho đến khi có hợp đồng.)")) return;
+
+        // Chuyển sang mục Hợp đồng thuê sẽ đóng form này, nên để form chính làm sau khi hàm này kết thúc
+        var main = FrmMain.Hien;
+        if (main == null) return;
+        string ma = k.MaPhongDangKy; int id = k.Id;
+        main.BeginInvoke(new Action(() => main.MoHopDong(ma, id)));
     }
 }

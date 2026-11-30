@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using QuanLyPhongTro.Models;
 
 namespace QuanLyPhongTro.Forms;
@@ -5,9 +6,16 @@ namespace QuanLyPhongTro.Forms;
 /// <summary>Khung chính: thanh tiêu đề + menu bên trái + vùng nội dung (theo mockup).</summary>
 public class FrmMain : Form
 {
+    [Browsable(false)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public bool DangXuat { get; private set; }
+
     readonly Panel content = new() { Dock = DockStyle.Fill, BackColor = Theme.Nen };
     readonly List<Button> navButtons = new();
+    readonly Dictionary<string, Button> navTheoTen = new();
+
+    /// <summary>Khung chính đang mở, để form con chuyển sang mục khác (ví dụ từ Khách thuê sang Hợp đồng thuê).</summary>
+    public static FrmMain? Hien { get; private set; }
 
     static readonly Font FontMenu = new("Segoe UI", 12);
     static readonly Font FontMenuChon = new("Segoe UI", 12, FontStyle.Bold);
@@ -17,6 +25,8 @@ public class FrmMain : Form
     public FrmMain()
     {
         bool chu = Session.LaChuTro;
+        Hien = this;
+        Disposed += (_, _) => { if (Hien == this) Hien = null; };
         Text = "Quản Lý Phòng Trọ";
         Font = Ui.Base;
         WindowState = FormWindowState.Maximized;
@@ -43,6 +53,7 @@ public class FrmMain : Form
             var b = NutMenu(text, Theme.Chinh);
             b.Click += (_, _) => Mo(b, make);
             navButtons.Insert(0, b);
+            navTheoTen[text] = b;
             side.Controls.Add(b);
         }
 
@@ -95,7 +106,7 @@ public class FrmMain : Form
         ("Quản lý phòng", () => new FrmPhong()),
         ("Khách thuê", () => new FrmKhachThue()),
         ("Hợp đồng thuê", () => new FrmHopDong()),
-        ("Dịch vụ & đơn giá", () => new FrmTamThoi("Dịch vụ & đơn giá", "Sẽ làm ở Tuần 4 (tiếp theo)")),
+        ("Dịch vụ & đơn giá", () => new FrmDichVu()),
         ("Chỉ số điện nước", () => new FrmTamThoi("Chỉ số điện nước", "Sẽ làm ở Tuần 5")),
         ("Lập hóa đơn", () => new FrmTamThoi("Lập hóa đơn", "Sẽ làm ở Tuần 5")),
         ("Thu tiền & công nợ", () => new FrmTamThoi("Thu tiền & công nợ", "Sẽ làm ở Tuần 6")),
@@ -108,6 +119,13 @@ public class FrmMain : Form
         ("Lịch sử thanh toán", () => new FrmTamThoi("Lịch sử thanh toán", "Sẽ làm ở Tuần 6")),
         ("Thông tin cá nhân", () => new FrmThongTinKhach()),
     };
+
+    /// <summary>Mở mục Hợp đồng thuê với phòng chọn sẵn và người đại diện chọn sẵn (dùng sau khi chủ trọ duyệt khách).</summary>
+    public void MoHopDong(string maPhong, int khachId)
+    {
+        if (navTheoTen.TryGetValue("Hợp đồng thuê", out var b))
+            Mo(b, () => new FrmHopDong(maPhong, khachId));
+    }
 
     void Mo(Button b, Func<Form> make)
     {

@@ -61,3 +61,5 @@ D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\
 D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.pdb
 D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.genruntimeconfig.cache
 D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\ref\QuanLyPhongTro.dll
+D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.Forms.FrmChiTietHopDong.resources
+D:\Foundational_course_project\dacsn-65134298-QuanLyPhongTro\QuanLyPhongTro\obj\Debug\net8.0-windows\QuanLyPhongTro.Forms.FrmNguoiO.resources

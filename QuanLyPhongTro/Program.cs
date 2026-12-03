@@ -12,14 +12,14 @@ static class Program
         while (true)
         {
             Session.Clear();
-            using (var tim = new FrmTimPhong())
+            using (var login = new FrmLogin())
             {
-                // Đóng cửa sổ Tìm phòng trọ = thoát; đăng nhập thành công = vào khung chính
-                if (tim.ShowDialog() != DialogResult.OK || Session.TaiKhoan == null) break;
+                // Đóng cửa sổ Đăng nhập = thoát; đăng nhập thành công = vào khung chính
+                if (login.ShowDialog() != DialogResult.OK || Session.TaiKhoan == null) break;
             }
             using var main = new FrmMain();
             main.ShowDialog();
-            if (!main.DangXuat) break;   // Đăng xuất -> quay lại màn hình Tìm phòng trọ
+            if (!main.DangXuat) break;   // Đăng xuất -> quay lại màn hình Đăng nhập
         }
     }
 }

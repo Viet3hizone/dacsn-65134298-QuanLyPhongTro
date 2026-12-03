@@ -57,14 +57,10 @@ public class FrmHopDong : Form
 
     bool dangTao, dangNap;
     HopDong? hdCur;                       // hợp đồng hiệu lực của phòng đang chọn (nạp lại từ CSDL mỗi lần HienThi)
-    List<KhachThue> khachChon = new();    // khách đang hoạt động, dùng khi tạo hợp đồng
+    List<KhachThue> khachChon = new();    // khách của chủ trọ, dùng khi tạo hợp đồng
 
-    readonly string? maPhongChon;         // mở từ màn Khách thuê sau khi duyệt: chọn sẵn phòng ...
-    readonly int khachChonId;             // ... và người đại diện
-
-    public FrmHopDong(string? maPhong = null, int khachId = 0)
+    public FrmHopDong()
     {
-        maPhongChon = maPhong; khachChonId = khachId;
         Text = "Hợp đồng thuê";
         Font = Theme.Co;
         BackColor = Theme.Nen;
@@ -150,7 +146,7 @@ public class FrmHopDong : Form
         Controls.Add(body); Controls.Add(toolbar); Controls.Add(lblTitle);
 
         // ===== Sự kiện =====
-        Load += (_, _) => { NapPhong(null); if (!ChonSan()) HienThi(); };
+        Load += (_, _) => { NapPhong(null); HienThi(); };
         cboPhong.SelectedIndexChanged += (_, _) => { if (!dangNap) { dangTao = false; HienThi(); } };
         btnTaoMoi.Click += (_, _) => BatDauTao();
         btnHuyTao.Click += (_, _) => { dangTao = false; HienThi(); };
@@ -182,31 +178,6 @@ public class FrmHopDong : Form
         }
         catch (Exception ex) { Ui.Loi(ex); }
         finally { dangNap = false; }
-    }
-
-    /// <summary>
-    /// Mở từ màn Khách thuê sau khi duyệt: chọn sẵn phòng khách đã đăng ký và vào luôn chế độ tạo hợp đồng
-    /// với người đại diện đã chọn. Trả về true nếu đã tự gọi HienThi().
-    /// </summary>
-    bool ChonSan()
-    {
-        if (maPhongChon == null) return false;
-        var p = cboPhong.Items.Cast<Phong>().FirstOrDefault(x => x.MaPhong == maPhongChon);
-        if (p == null) return false;
-
-        dangNap = true; cboPhong.SelectedItem = p; dangNap = false;
-        if (p.TrangThai != TrangThaiPhong.Trong)
-        {
-            HienThi();
-            Ui.Canh($"Phòng {p.MaPhong} hiện không ở trạng thái Trống nên chưa thể lập hợp đồng mới cho khách này.");
-            return true;
-        }
-
-        BatDauTao();                                   // nạp danh sách khách, dangTao = true, HienThi()
-        if (!dangTao) { HienThi(); return true; }      // BatDauTao đã báo lỗi
-        foreach (KhachThue k in cboDaiDien.Items)
-            if (k.Id == khachChonId) { cboDaiDien.SelectedItem = k; break; }
-        return true;
     }
 
     void NapDaiDien(IEnumerable<KhachThue> ds)
@@ -280,14 +251,12 @@ public class FrmHopDong : Form
     {
         try
         {
-            string? maP = (cboPhong.SelectedItem as Phong)?.MaPhong;
-            khachChon = KhachDAL.GetAll(Session.ChuTroId, null).Where(k => k.TrangThai == "HoatDong")
-                .OrderBy(k => k.MaPhongDangKy == maP ? 0 : 1).ThenBy(k => k.HoTen).ToList();   // khách đã đăng ký đúng phòng này lên đầu
+            khachChon = KhachDAL.GetAll(Session.ChuTroId, null);
         }
         catch (Exception ex) { Ui.Loi(ex); return; }
         if (khachChon.Count == 0)
         {
-            Ui.Canh("Chưa có khách thuê đang hoạt động. Hãy thêm hoặc duyệt khách ở mục Khách thuê trước.");
+            Ui.Canh("Chưa có khách thuê. Hãy thêm khách ở mục Khách thuê trước.");
             return;
         }
         dangTao = true;

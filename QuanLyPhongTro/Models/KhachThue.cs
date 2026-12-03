@@ -10,10 +10,6 @@ public class KhachThue
     public DateTime? NgaySinh { get; set; }
     public string? QueQuan { get; set; }
     public int? ChuTroId { get; set; }
-    public string? MaPhongDangKy { get; set; }
-    public string TrangThai { get; set; } = "HoatDong";   // ChoDuyet | HoatDong
     public string TenDangNhap { get; set; } = "";
     public string? TenChuTro { get; set; }
-
-    public string TrangThaiText => TrangThai == "ChoDuyet" ? "Chờ xác nhận" : "Đang hoạt động";
 }

@@ -32,8 +32,6 @@ public static class AuthService
         {
             var k = AuthDAL.LayKhach(tk.Id);
             if (k == null) { loi = "Không tìm thấy hồ sơ người thuê của tài khoản này."; return false; }
-            if (k.Value.TrangThai == "ChoDuyet")
-            { loi = "Tài khoản đang chờ chủ trọ xác nhận. Vui lòng liên hệ chủ trọ."; return false; }
             Session.KhachId = k.Value.Id; Session.HoTen = k.Value.HoTen;
         }
         Session.TaiKhoan = tk;

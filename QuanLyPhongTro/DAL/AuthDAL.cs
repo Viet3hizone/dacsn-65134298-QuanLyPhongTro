@@ -30,12 +30,12 @@ public static class AuthDAL
         return ((int)r["Id"], (string)r["HoTen"], (int)r["NhaTroId"], (string)r["MaChuTro"]);
     }
 
-    public static (int Id, string HoTen, string TrangThai)? LayKhach(int taiKhoanId)
+    public static (int Id, string HoTen)? LayKhach(int taiKhoanId)
     {
-        var dt = Query("SELECT Id, HoTen, TrangThai FROM Khach WHERE TaiKhoanId=@t", P("@t", taiKhoanId));
+        var dt = Query("SELECT Id, HoTen FROM Khach WHERE TaiKhoanId=@t", P("@t", taiKhoanId));
         if (dt.Rows.Count == 0) return null;
         var r = dt.Rows[0];
-        return ((int)r["Id"], (string)r["HoTen"], (string)r["TrangThai"]);
+        return ((int)r["Id"], (string)r["HoTen"]);
     }
 
     /// <summary>Tạo TaiKhoan + ChuTro + NhaTro trong một transaction.</summary>
@@ -63,35 +63,5 @@ public static class AuthDAL
             tx.Commit();
         }
         catch { tx.Rollback(); throw; }
-    }
-
-    /// <summary>Khách đăng ký bằng mã "MaChuTro+MaPhong" (vd CT0001+P101). Trả về lỗi, hoặc null nếu thành công.</summary>
-    public static string? DangKyKhach(KhachThue k, string maDangKy, string user, string hash, string salt)
-    {
-        var phan = maDangKy.Trim().Split(new[] { '+', '-' }, 2);
-        string mct = phan[0].Trim(), ma = phan.Length > 1 ? phan[1].Trim() : "";
-        if (mct.Length == 0 || ma.Length == 0)
-            return "Mã đăng ký phải gồm mã chủ trọ và mã phòng, ví dụ CT0001+P101.";
-
-        var dt = Query(@"SELECT p.ChuTroId, p.MaPhong, p.TrangThai FROM Phong p
-                         JOIN ChuTro c ON c.Id = p.ChuTroId
-                         WHERE c.MaChuTro=@mct AND p.MaPhong=@ma",
-            P("@mct", mct), P("@ma", ma));
-
-        if (dt.Rows.Count == 0)
-        {
-            bool coChu = Convert.ToInt32(Scalar("SELECT COUNT(*) FROM ChuTro WHERE MaChuTro=@mct", P("@mct", mct))) > 0;
-            return coChu ? $"Chủ trọ {mct} không có phòng {ma}. Hãy kiểm tra lại mã phòng."
-                         : $"Không tìm thấy chủ trọ có mã {mct}.";
-        }
-
-        var r = dt.Rows[0];
-        if ((string)r["TrangThai"] != "Trong") return "Phòng này hiện không còn trống nên chưa thể đăng ký.";
-
-        k.ChuTroId = (int)r["ChuTroId"];
-        k.MaPhongDangKy = (string)r["MaPhong"];
-        k.TrangThai = "ChoDuyet";
-        KhachDAL.Insert(k, user, hash, salt);
-        return null;
     }
 }

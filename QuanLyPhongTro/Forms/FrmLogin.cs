@@ -16,7 +16,7 @@ public class FrmLogin : Form
         Font = Theme.Co;
         BackColor = Theme.Nen;
         ClientSize = new Size(520, 400);
-        StartPosition = FormStartPosition.CenterParent;
+        StartPosition = FormStartPosition.CenterScreen;     // là màn hình đầu tiên nên không có form cha
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false; MinimizeBox = false;
 
@@ -53,12 +53,28 @@ public class FrmLogin : Form
         btnLogin.Click += (_, _) => DoLogin();
         btnDangKy.Click += (_, _) =>
         {
-            using Form f = rdoChu.Checked ? new FrmDangKyChuTro() : (Form)new FrmDangKyKhach();
+            using var f = new FrmDangKyChuTro();
             f.ShowDialog(this);
         };
 
+        // Người thuê không tự đăng ký: tài khoản do chủ trọ tạo ở mục Khách thuê
+        var lblGhiChu = new Label
+        {
+            Text = "Tài khoản người thuê do chủ trọ tạo và cấp cho bạn.",
+            AutoSize = false, Size = new Size(360, 22), Location = new Point(X, 290),
+            ForeColor = Theme.ChuPhu, Visible = false
+        };
+        void DatTheoVaiTro()
+        {
+            bool chu = rdoChu.Checked;
+            btnDangKy.Visible = chu;
+            lblGhiChu.Visible = !chu;
+            btnLogin.Left = chu ? 102 : (ClientSize.Width - btnLogin.Width) / 2;
+        }
+        rdoChu.CheckedChanged += (_, _) => DatTheoVaiTro();
+
         Controls.AddRange(new Control[] {
-            title, lblUser, txtUser, lblPass, txtPass, lblRole, rdoChu, rdoKhach, btnLogin, btnDangKy });
+            title, lblUser, txtUser, lblPass, txtPass, lblRole, rdoChu, rdoKhach, lblGhiChu, btnLogin, btnDangKy });
         AcceptButton = btnLogin;
     }
 

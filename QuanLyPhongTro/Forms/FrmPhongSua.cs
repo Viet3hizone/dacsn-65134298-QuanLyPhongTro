@@ -21,7 +21,7 @@ public class FrmPhongSua : Form
         Text = "Thêm / sửa phòng";
         Font = Theme.Co;
         BackColor = Theme.Nen;
-        ClientSize = new Size(1100, 690);
+        ClientSize = new Size(780, 510);
         StartPosition = FormStartPosition.CenterParent;
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false; MinimizeBox = false;
@@ -36,39 +36,25 @@ public class FrmPhongSua : Form
             Font = new Font("Segoe UI", 18, FontStyle.Bold), ForeColor = Theme.Chinh
         };
 
-        // Thẻ trái: Thông tin phòng (Dock=Top nên add từ dưới lên)
-        var left = Cards.The(new Padding(0, 0, 10, 0));
-        left.Controls.Add(Cards.Truong("Tiện nghi", txtTienNghi));
-        left.Controls.Add(Cards.Luoi(2, Cards.Truong("Trạng thái", cboTrangThai), Cards.Truong("Số người tối đa", nudNguoi)));
-        left.Controls.Add(Cards.Luoi(2, Cards.Truong("Giá thuê (VNĐ)", txtGia), Cards.Truong("Diện tích (m²)", txtDienTich)));
-        left.Controls.Add(Cards.Luoi(2, Cards.Truong("Mã phòng", txtMa), Cards.Truong("Tên phòng", txtTen)));
-        left.Controls.Add(Cards.TieuDe("Thông tin phòng"));
+        // Thẻ Thông tin phòng (Dock=Top nên add từ dưới lên)
+        var card = Cards.The(Padding.Empty);
+        card.Dock = DockStyle.Top; card.Height = 360;
+        card.Controls.Add(Cards.Truong("Tiện nghi", txtTienNghi));
+        card.Controls.Add(Cards.Luoi(2, Cards.Truong("Trạng thái", cboTrangThai), Cards.Truong("Số người tối đa", nudNguoi)));
+        card.Controls.Add(Cards.Luoi(2, Cards.Truong("Giá thuê (VNĐ)", txtGia), Cards.Truong("Diện tích (m²)", txtDienTich)));
+        card.Controls.Add(Cards.Luoi(2, Cards.Truong("Mã phòng", txtMa), Cards.Truong("Tên phòng", txtTen)));
+        card.Controls.Add(Cards.TieuDe("Thông tin phòng"));
 
-        // Thẻ phải: Ảnh phòng (giao diện sẵn, chức năng tải ảnh làm sau)
-        var right = Cards.TheAnh("Ảnh phòng",
-            "Định dạng JPG, PNG, tối đa 5 ảnh, mỗi ảnh dưới 2 MB. Mỗi phòng có bộ ảnh riêng. (Chức năng tải ảnh sẽ bổ sung sau.)",
-            new Padding(10, 0, 0, 0));
+        var body = new Panel { Dock = DockStyle.Fill, Padding = new Padding(30, 0, 30, 0) };
+        body.Controls.Add(card);
 
         var btnLuu = new Button { Text = "Lưu", Size = new Size(90, 40) };
         var btnHuy = new Button { Text = "Hủy", Size = new Size(90, 40), DialogResult = DialogResult.Cancel };
         Theme.NutChinh(btnLuu); Theme.NutPhu(btnHuy);
-        var btns = new FlowLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(0, 14, 0, 0) };
+        var btns = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 70, Padding = new Padding(30, 14, 0, 0) };
         btns.Controls.AddRange(new Control[] { btnLuu, btnHuy });
 
-        var root = new TableLayoutPanel
-        {
-            Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 2, Padding = new Padding(30, 0, 30, 20), AutoScroll = true
-        };
-        root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-        root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 530));
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 70));
-        root.Controls.Add(left, 0, 0);
-        root.Controls.Add(right, 1, 0);
-        root.Controls.Add(btns, 0, 1);
-        root.SetColumnSpan(btns, 2);
-
-        Controls.Add(root); Controls.Add(title);
+        Controls.Add(body); Controls.Add(btns); Controls.Add(title);
         AcceptButton = btnLuu; CancelButton = btnHuy;
         btnLuu.Click += (_, _) => Luu();
     }

@@ -12,10 +12,10 @@ public class FrmMain : Form
 
     readonly Panel content = new() { Dock = DockStyle.Fill, BackColor = Theme.Nen };
     readonly List<Button> navButtons = new();
-    readonly Dictionary<string, Button> navTheoTen = new();
+  
 
     /// <summary>Khung chính đang mở, để form con chuyển sang mục khác (ví dụ từ Khách thuê sang Hợp đồng thuê).</summary>
-    public static FrmMain? Hien { get; private set; }
+    
 
     static readonly Font FontMenu = new("Segoe UI", 12);
     static readonly Font FontMenuChon = new("Segoe UI", 12, FontStyle.Bold);
@@ -25,8 +25,7 @@ public class FrmMain : Form
     public FrmMain()
     {
         bool chu = Session.LaChuTro;
-        Hien = this;
-        Disposed += (_, _) => { if (Hien == this) Hien = null; };
+        
         Text = "Quản Lý Phòng Trọ";
         Font = Ui.Base;
         WindowState = FormWindowState.Maximized;
@@ -53,7 +52,7 @@ public class FrmMain : Form
             var b = NutMenu(text, Theme.Chinh);
             b.Click += (_, _) => Mo(b, make);
             navButtons.Insert(0, b);
-            navTheoTen[text] = b;
+       
             side.Controls.Add(b);
         }
 
@@ -121,11 +120,7 @@ public class FrmMain : Form
     };
 
     /// <summary>Mở mục Hợp đồng thuê với phòng chọn sẵn và người đại diện chọn sẵn (dùng sau khi chủ trọ duyệt khách).</summary>
-    public void MoHopDong(string maPhong, int khachId)
-    {
-        if (navTheoTen.TryGetValue("Hợp đồng thuê", out var b))
-            Mo(b, () => new FrmHopDong(maPhong, khachId));
-    }
+   
 
     void Mo(Button b, Func<Form> make)
     {

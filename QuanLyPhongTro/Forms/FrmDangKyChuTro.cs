@@ -73,7 +73,7 @@ public class FrmDangKyChuTro : Form
 
         var note = new Label
         {
-            Text = "Thông tin tỉnh, huyện sẽ dùng để hiển thị nhà trọ trong màn hình tìm phòng.",
+            Text = "Thông tin nhà trọ có thể sửa lại sau ở mục Thông tin nhà trọ.",
             AutoSize = false,
             Location = new Point(L, y - 4),
             Size = new Size(W, 24),

@@ -8,7 +8,7 @@ namespace QuanLyPhongTro.Forms;
 public class FrmPhong : Form
 {
     static readonly CultureInfo VN = new("vi-VN");
-    const int CotNguoiThue = 4, CotYeuCau = 5;
+    const int CotNguoiThue = 4;
 
     readonly DataGridView grid = Ui.NewGrid();
     readonly TextBox txtTim = new() { Width = 260, Font = new Font("Segoe UI", 11), Margin = new Padding(0, 6, 0, 0) };
@@ -36,30 +36,26 @@ public class FrmPhong : Form
         var btnThem = Cards.NutCongCu("Thêm");
         var btnSua = Cards.NutCongCu("Sửa");
         var btnXoa = Cards.NutCongCu("Xóa");
-        var btnMa = Cards.NutCongCu("Sao chép mã đăng ký", 190);
         var lblTim = new Label { Text = "Tìm phòng:", AutoSize = true, Margin = new Padding(0, 10, 8, 0) };
-        var toolbar = Cards.ThanhCongCu(new Control[] { btnThem, btnSua, btnXoa, btnMa }, new Control[] { lblTim, txtTim });
+        var toolbar = Cards.ThanhCongCu(new Control[] { btnThem, btnSua, btnXoa }, new Control[] { lblTim, txtTim });
 
         // Bảng: header xanh nhạt, dòng cao 46px như mockup
         Theme.StyleGrid(grid);
         grid.RowTemplate.Height = 46;
         grid.Dock = DockStyle.None;
-        Ui.Col(grid, "MaPhong", "Mã phòng", 11);
-        Ui.Col(grid, "TenPhong", "Tên phòng", 13);
-        Ui.Col(grid, "GiaThue", "Giá thuê (VNĐ)", 14, "N0");
-        Ui.Col(grid, "DienTich", "Diện tích", 10, "0.##' m²'");
-        Ui.Col(grid, "NguoiThue", "Người thuê", 15);
-        Ui.Col(grid, "YeuCauThue", "Yêu cầu thuê", 21);
-        Ui.Col(grid, "TrangThaiText", "Trạng thái", 12);
-        Ui.Col(grid, "MaDangKy", "Mã đăng ký", 14);
+        Ui.Col(grid, "MaPhong", "Mã phòng", 14);
+        Ui.Col(grid, "TenPhong", "Tên phòng", 16);
+        Ui.Col(grid, "GiaThue", "Giá thuê (VNĐ)", 18, "N0");
+        Ui.Col(grid, "DienTich", "Diện tích", 14, "0.##' m²'");
+        Ui.Col(grid, "NguoiThue", "Người thuê", 20);
+        Ui.Col(grid, "TrangThaiText", "Trạng thái", 18);
         grid.Columns[2].DefaultCellStyle.FormatProvider = VN;      // 2.500.000
         grid.Columns[3].DefaultCellStyle.FormatProvider = VN;
         grid.Columns[3].DefaultCellStyle.NullValue = "-";
         grid.CellFormatting += (_, e) =>
         {
-            if ((e.ColumnIndex == CotNguoiThue || e.ColumnIndex == CotYeuCau) && (e.Value is null || (e.Value is string s && s.Length == 0)))
+            if (e.ColumnIndex == CotNguoiThue && (e.Value is null || (e.Value is string s && s.Length == 0)))
             { e.Value = "-"; e.FormattingApplied = true; }
-            else if (e.ColumnIndex == CotYeuCau) e.CellStyle.ForeColor = Color.FromArgb(176, 96, 0);   // có khách đăng ký: chữ cam cho dễ thấy
         };
 
         khung.Controls.Add(grid);
@@ -81,7 +77,6 @@ public class FrmPhong : Form
         btnThem.Click += (_, _) => Them();
         btnSua.Click += (_, _) => Sua();
         btnXoa.Click += (_, _) => Xoa();
-        btnMa.Click += (_, _) => SaoChepMa();
     }
 
     /// <summary>Bảng cao vừa đủ số dòng (không quá khung), dòng tổng nằm ngay dưới bảng.</summary>
@@ -129,12 +124,5 @@ public class FrmPhong : Form
         if (!Ui.Hoi($"Xóa phòng {cur.MaPhong}?")) return;
         try { PhongDAL.Delete(cur.Id, Session.ChuTroId); LoadData(); }
         catch (Exception ex) { Ui.Loi(ex); }
-    }
-
-    void SaoChepMa()
-    {
-        if (Current() is not Phong cur) { Ui.Canh("Hãy chọn một phòng trong danh sách."); return; }
-        try { Clipboard.SetText(cur.MaDangKy); } catch { /* clipboard đang bận: bỏ qua */ }
-        Ui.Thong($"Mã đăng ký phòng {cur.MaPhong}: {cur.MaDangKy}\n(đã sao chép, gửi mã này cho khách để đăng ký)");
     }
 }

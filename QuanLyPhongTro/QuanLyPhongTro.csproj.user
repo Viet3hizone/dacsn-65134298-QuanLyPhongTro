@@ -5,13 +5,7 @@
     <Compile Update="Forms\FrmChiTietHopDong.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\FrmChiTietNhaTro.cs">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Update="Forms\FrmDangKyChuTro.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Forms\FrmDangKyKhach.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\FrmDichVu.cs">
@@ -47,7 +41,7 @@
     <Compile Update="Forms\FrmThongTinKhach.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\FrmTimPhong.cs">
+    <Compile Update="Forms\Theme.cs">
       <SubType>Form</SubType>
     </Compile>
   </ItemGroup>

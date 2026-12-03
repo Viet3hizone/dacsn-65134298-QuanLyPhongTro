@@ -17,7 +17,7 @@ public class FrmThongTinKhach : Form
             lbl.Text = k == null ? "Không tìm thấy thông tin." :
                 $"Họ tên: {k.HoTen}\n\nNgày sinh: {(k.NgaySinh.HasValue ? k.NgaySinh.Value.ToString("dd/MM/yyyy") : "-")}\n\n" +
                 $"Số điện thoại: {k.SDT}\n\nCCCD: {k.SoCCCD}\n\nQuê quán: {k.QueQuan ?? "-"}\n\n" +
-                $"Phòng: {k.MaPhongDangKy ?? "(chưa xếp phòng)"}\n\nChủ trọ: {k.TenChuTro ?? "-"}\n\nTên đăng nhập: {k.TenDangNhap}";
+                $"Chủ trọ: {k.TenChuTro ?? "-"}\n\nTên đăng nhập: {k.TenDangNhap}";
         }
         catch (Exception ex) { lbl.Text = ex.Message; }
         Controls.Add(lbl);

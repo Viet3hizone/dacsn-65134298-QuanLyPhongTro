@@ -62,6 +62,8 @@ public class FrmLapHoaDon : Form
         grid.DataSource = null;
         if (cboPhong.SelectedItem is not ChiSo s) { lblTong.Text = "Chưa có phòng nào ghi chỉ số tháng này."; return; }
         string chiSo = $"Điện {s.DienCu} → {s.DienMoi}   |   Nước {s.NuocCu} → {s.NuocMoi}";
+        if (s.DienCongThem > 0) chiSo += $"   |   Điện công tơ cũ +{s.DienCongThem}";
+        if (s.NuocCongThem > 0) chiSo += $"   |   Nước công tơ cũ +{s.NuocCongThem}";
         try
         {
             if (HoaDonDAL.GetHoaDon(s.Id!.Value) is not { } hd) { lblTong.Text = chiSo + "   |   Chưa lập hóa đơn"; return; }
@@ -81,7 +83,7 @@ public class FrmLapHoaDon : Form
             if (HoaDonDAL.GetHoaDon(s.Id!.Value) is { } cu && cu.TrangThai != "ChuaDong") { Ui.Canh("Hóa đơn đã thu tiền, không lập lại."); return; }
             var phong = PhongDAL.GetAll(Session.ChuTroId, null, null).First(p => p.Id == s.PhongId);
             var hd = HopDongDAL.GetHieuLuc(phong) ?? throw new InvalidOperationException("Phòng không còn hợp đồng hiệu lực.");
-            var dong = TinhTien.Tinh(hd.GiaThue, hd.KhoanThu, s.DienMoi!.Value - s.DienCu, s.NuocMoi!.Value - s.NuocCu,
+            var dong = TinhTien.Tinh(hd.GiaThue, hd.KhoanThu, s.DienMoi!.Value - s.DienCu + s.DienCongThem, s.NuocMoi!.Value - s.NuocCu + s.NuocCongThem,
                                      hd.SoNguoiDangO, PhuongTienDAL.Dem(hd.Id));
             HoaDonDAL.LuuHoaDon(s.Id!.Value, s.HopDongId, dtpHan.Value, dong);
             Xem();

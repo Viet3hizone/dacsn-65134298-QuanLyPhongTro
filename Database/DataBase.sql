@@ -225,3 +225,24 @@ UPDATE x SET HopDongId = n.HopDongId
 FROM PhuongTien x JOIN NguoiO n ON n.Id = x.NguoiOId
 WHERE x.HopDongId IS NULL;
 GO 
+
+-- Thêm bảng lịch sử thay công tơ. KHÔNG xóa dữ liệu, chạy lại được.
+USE QuanLyPhongTro;
+GO
+IF OBJECT_ID(N'ThayCongTo') IS NULL
+CREATE TABLE ThayCongTo (
+    Id        INT IDENTITY PRIMARY KEY,
+    PhongId   INT NOT NULL REFERENCES Phong(Id),
+    HopDongId INT NOT NULL REFERENCES HopDong(Id),
+    Thang     INT NOT NULL CHECK (Thang BETWEEN 1 AND 12),
+    Nam       INT NOT NULL,
+    Loai      NVARCHAR(10) NOT NULL CHECK (Loai IN (N'Dien', N'Nuoc')),
+    SoCu      INT NOT NULL CHECK (SoCu >= 0),       -- số đầu kỳ trên công tơ cũ
+    SoChotCu  INT NOT NULL,                         -- số lúc tháo công tơ cũ
+    SoDauMoi  INT NOT NULL CHECK (SoDauMoi >= 0),   -- số ban đầu của công tơ mới
+    LyDo      NVARCHAR(200) NOT NULL,
+    NgayGhi   DATETIME NOT NULL DEFAULT GETDATE(),
+    CONSTRAINT CK_ThayCongTo_Chot CHECK (SoChotCu >= SoCu)
+);
+GO
+ 

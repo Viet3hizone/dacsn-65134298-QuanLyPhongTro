@@ -22,6 +22,8 @@ public class FrmChiSo : Form
         Ui.Col(grid, "DienMoi", "Điện mới", 20);
         Ui.Col(grid, "NuocCu", "Nước cũ", 20);
         Ui.Col(grid, "NuocMoi", "Nước mới", 20);
+        Ui.Col(grid, "DienCongThem", "Điện công tơ cũ", 20);
+        Ui.Col(grid, "NuocCongThem", "Nước công tơ cũ", 20);
         grid.ReadOnly = false;
         grid.EditMode = DataGridViewEditMode.EditOnEnter;
         grid.SelectionMode = DataGridViewSelectionMode.CellSelect;
@@ -40,7 +42,8 @@ public class FrmChiSo : Form
         grid.DataError += (_, e) => { Ui.Canh("Chỉ số phải là số nguyên."); e.ThrowException = false; };
 
         var btnLuu = Cards.NutCongCu("Lưu chỉ số", 130);
-        var toolbar = Cards.ThanhCongCu(new Control[] { new Label { Text = "Tháng:", AutoSize = true, Margin = new Padding(0, 10, 8, 0) }, dtpThang, btnLuu }, Array.Empty<Control>());
+        var btnThay = Cards.NutCongCu("Thay công tơ", 140);
+        var toolbar = Cards.ThanhCongCu(new Control[] { new Label { Text = "Tháng:", AutoSize = true, Margin = new Padding(0, 10, 8, 0) }, dtpThang, btnLuu, btnThay }, Array.Empty<Control>());
         var body = new Panel { Dock = DockStyle.Fill, Padding = new Padding(30, 0, 30, 20) };
         body.Controls.Add(grid);
         Controls.Add(body); Controls.Add(toolbar); Controls.Add(title);
@@ -48,11 +51,28 @@ public class FrmChiSo : Form
         Load += (_, _) => Nap();
         dtpThang.ValueChanged += (_, _) => Nap();
         btnLuu.Click += (_, _) => Luu();
+        btnThay.Click += (_, _) => Thay();
     }
 
     void Nap()
     {
         try { ds = HoaDonDAL.GetChiSo(Session.ChuTroId, dtpThang.Value.Month, dtpThang.Value.Year); grid.DataSource = ds; }
+        catch (Exception ex) { Ui.Loi(ex); }
+    }
+
+    void Thay()
+    {
+        if (grid.CurrentRow?.DataBoundItem is not ChiSo s) { Ui.Canh("Hãy chọn một phòng."); return; }
+        if (s.Khoa) { Ui.Canh("Tháng này đã thu tiền hoặc đã có tháng sau. Hãy chọn tháng sau để ghi thay công tơ."); return; }
+        var d = dtpThang.Value;
+        using var f = new FrmThayCongTo(s, d.ToString("MM/yyyy"));
+        if (f.ShowDialog(this) != DialogResult.OK || f.Ket is not { } k) return;
+        try
+        {
+            HoaDonDAL.ThayCongTo(s, d.Month, d.Year, k.Loai, k.SoChot, k.SoDau, k.LyDo);
+            Ui.Thong("Đã ghi thay công tơ. Hãy nhập lại chỉ số điện và nước của phòng này rồi bấm Lưu chỉ số.");
+            Nap();
+        }
         catch (Exception ex) { Ui.Loi(ex); }
     }
 

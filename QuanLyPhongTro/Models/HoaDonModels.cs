@@ -10,6 +10,8 @@ public class ChiSo
     public int? DienMoi { get; set; }
     public int NuocCu { get; set; }
     public int? NuocMoi { get; set; }
+    public int DienCongThem { get; set; }  // tiêu thụ trên công tơ cũ đã thay
+    public int NuocCongThem { get; set; }
     public bool Khoa { get; set; }        // đã thu tiền hoặc đã có tháng sau
 }
 

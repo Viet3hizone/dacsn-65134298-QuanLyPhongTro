@@ -2,6 +2,9 @@
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup />
   <ItemGroup>
+    <Compile Update="Forms\FrmChiSo.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Forms\FrmChiTietHopDong.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -15,6 +18,9 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\FrmKhachThue.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FrmLapHoaDon.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\FrmLogin.cs">
@@ -36,9 +42,6 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\FrmTamThoi.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Forms\FrmThongTinKhach.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\Theme.cs">

@@ -30,13 +30,6 @@ public static class AuthDAL
         return ((int)r["Id"], (string)r["HoTen"], (int)r["NhaTroId"], (string)r["MaChuTro"]);
     }
 
-    public static (int Id, string HoTen)? LayKhach(int taiKhoanId)
-    {
-        var dt = Query("SELECT Id, HoTen FROM Khach WHERE TaiKhoanId=@t", P("@t", taiKhoanId));
-        if (dt.Rows.Count == 0) return null;
-        var r = dt.Rows[0];
-        return ((int)r["Id"], (string)r["HoTen"]);
-    }
 
     /// <summary>Tạo TaiKhoan + ChuTro + NhaTro trong một transaction.</summary>
     public static void DangKyChuTro(string hoTen, string sdt, string tenNhaTro, string tinh, string huyen, string diaChi,

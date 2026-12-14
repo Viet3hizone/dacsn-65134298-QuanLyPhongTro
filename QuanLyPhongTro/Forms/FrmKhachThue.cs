@@ -10,7 +10,7 @@ namespace QuanLyPhongTro.Forms;
 /// </summary>
 public class FrmKhachThue : Form
 {
-    const string MatKhauMacDinh = "123456";
+
 
     readonly DataGridView grid = Ui.NewGrid();
     readonly TextBox txtTim = new() { Width = 260, Font = new Font("Segoe UI", 11), Margin = new Padding(0, 6, 8, 0) };
@@ -42,28 +42,24 @@ public class FrmKhachThue : Form
         // Bảng
         Theme.StyleGrid(grid);
         grid.RowTemplate.Height = 46;
-        Ui.Col(grid, "HoTen", "Họ tên", 22);
-        Ui.Col(grid, "SoCCCD", "CCCD", 16);
-        Ui.Col(grid, "SDT", "Số điện thoại", 14);
-        Ui.Col(grid, "NgaySinh", "Ngày sinh", 12, "dd/MM/yyyy");
-        Ui.Col(grid, "QueQuan", "Quê quán", 20);
-        Ui.Col(grid, "TenDangNhap", "Tài khoản", 16);
+        Ui.Col(grid, "HoTen", "Họ tên", 26);
+        Ui.Col(grid, "SoCCCD", "CCCD", 18);
+        Ui.Col(grid, "SDT", "Số điện thoại", 16);
+        Ui.Col(grid, "NgaySinh", "Ngày sinh", 14, "dd/MM/yyyy");
+        Ui.Col(grid, "QueQuan", "Quê quán", 26);
 
         // Thẻ nhập liệu: nhãn nằm trên ô nhập, 4 cột x 2 hàng (Dock=Top nên add từ dưới lên)
         var card = Cards.The(Padding.Empty);
         card.Dock = DockStyle.Top; card.Height = 224;
-        card.Controls.Add(new Label
+       card.Controls.Add(new Label
         {
             Dock = DockStyle.Top,
             Height = 44,
             ForeColor = Theme.ChuPhu,
             Padding = new Padding(0, 6, 0, 0),
-            Text = "Tài khoản người thuê do chủ trọ tạo. Tên đăng nhập / mật khẩu chỉ dùng khi bấm Thêm (để trống = SĐT / 123456).\n" +
-                   "Bấm Làm mới để nhập khách mới."
+            Text = "Khách thuê chỉ là dữ liệu quản lý, không có tài khoản đăng nhập. Bấm Làm mới để nhập khách mới."
         });
-        card.Controls.Add(Cards.Luoi(4,
-            Cards.Truong("Quê quán", txtQue),
-            Cards.Truong("Tên đăng nhập", txtUser), Cards.Truong("Mật khẩu", txtPass)));
+        card.Controls.Add(Cards.Luoi(1, Cards.Truong("Quê quán", txtQue)));
         card.Controls.Add(Cards.Luoi(4,
             Cards.Truong("Họ và tên", txtHoTen), Cards.Truong("Ngày sinh", dtpNgay),
             Cards.Truong("Số điện thoại", txtSdt), Cards.Truong("CCCD", txtCccd)));
@@ -115,7 +111,7 @@ public class FrmKhachThue : Form
 
     void ClearInputs()
     {
-        txtHoTen.Clear(); txtCccd.Clear(); txtSdt.Clear(); txtQue.Clear(); txtUser.Clear(); txtPass.Clear();
+        txtHoTen.Clear(); txtCccd.Clear(); txtSdt.Clear(); txtQue.Clear();
         dtpNgay.Checked = false;
     }
 
@@ -133,22 +129,12 @@ public class FrmKhachThue : Form
     }
 
     void Them()
-    {
-        if (!TryRead(out var k)) return;
-        string user = txtUser.Text.Trim(); if (user.Length == 0) user = k.SDT;
-        string pass = txtPass.Text; if (pass.Length == 0) pass = MatKhauMacDinh;
-        if (!Validator.Username(user)) { Ui.Canh("Tên đăng nhập 4-50 ký tự, chỉ gồm chữ, số, dấu _ hoặc dấu chấm."); return; }
-        if (pass.Length < 6) { Ui.Canh("Mật khẩu phải có ít nhất 6 ký tự."); return; }
-        k.ChuTroId = Session.ChuTroId;
-        try
-        {
-            string salt = PasswordHasher.NewSalt();
-            KhachDAL.Insert(k, user, PasswordHasher.Hash(pass, salt), salt);
-            Ui.Thong($"Đã thêm khách thuê.\nTài khoản: {user}\nMật khẩu: {pass}\n(Gửi tài khoản này cho khách để xem hóa đơn.)");
-            LoadData(); ClearInputs();
-        }
-        catch (Exception ex) { Ui.Loi(ex); }
-    }
+{
+    if (!TryRead(out var k)) return;
+    k.ChuTroId = Session.ChuTroId;
+    try { KhachDAL.Insert(k); Ui.Thong("Đã thêm khách thuê."); LoadData(); ClearInputs(); }
+    catch (Exception ex) { Ui.Loi(ex); }
+}
 
     void Sua()
     {

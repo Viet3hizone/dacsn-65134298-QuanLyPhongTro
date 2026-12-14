@@ -4,7 +4,6 @@ using QuanLyPhongTro.Models;
 
 namespace QuanLyPhongTro.Forms;
 
-/// <summary>Hợp đồng thuê (theo mockup), đọc / ghi SQL Server qua HopDongDAL.</summary>
 public class FrmHopDong : Form
 {
     static readonly CultureInfo VN = new("vi-VN");
@@ -48,6 +47,8 @@ public class FrmHopDong : Form
     readonly Button btnThem = Cards.NutCongCu("Thêm người ở chung", 200);
     readonly Button btnSua = Cards.NutCongCu("Sửa", 80);
     readonly Button btnXoa = Cards.NutCongCu("Xóa", 80);
+
+    readonly Button btnXe = Cards.NutCongCu("Phương tiện", 170);
 
     // Nút dưới cùng
     readonly Button btnLuu = new() { Text = "Lưu hợp đồng", Size = new Size(170, 44) };
@@ -122,7 +123,7 @@ public class FrmHopDong : Form
             Padding = new Padding(0, 10, 0, 0)
         };
         var hangNut = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 52, Padding = new Padding(0, 6, 0, 0) };
-        hangNut.Controls.AddRange(new Control[] { btnThem, btnSua, btnXoa });
+        hangNut.Controls.AddRange(new Control[] { btnThem, btnSua, btnXoa, btnXe });
         card2.Controls.Add(grid);        // Fill add trước
         card2.Controls.Add(note);
         card2.Controls.Add(hangNut);
@@ -155,6 +156,12 @@ public class FrmHopDong : Form
         btnGiaHan.Click += (_, _) => GiaHan();
         btnThanhLy.Click += (_, _) => ThanhLy();
         btnThem.Click += (_, _) => ThemNguoi();
+        btnXe.Click += (_, _) =>
+        {
+            if (hdCur is not HopDong hd) return;
+            using (var f = new FrmPhuongTien(hd)) f.ShowDialog(this);
+            HienThi();
+        };
         btnSua.Click += (_, _) => SuaNguoi();
         btnXoa.Click += (_, _) => XoaNguoi();
         grid.CellDoubleClick += (_, e) => { if (e.RowIndex >= 0) SuaNguoi(); };
@@ -236,6 +243,9 @@ public class FrmHopDong : Form
         btnLuu.Visible = coHD || dangTao;
         btnChiTiet.Enabled = coHD; btnGiaHan.Enabled = coHD; btnThanhLy.Enabled = coHD;
         btnThem.Enabled = coHD; btnSua.Enabled = coHD; btnXoa.Enabled = coHD;
+        btnXe.Enabled = coHD;
+        try { btnXe.Text = coHD ? $"Phương tiện ({PhuongTienDAL.Dem(hd!.Id)})" : "Phương tiện"; }
+        catch (Exception ex) { Ui.Loi(ex); }
         btnTaoMoi.Enabled = !coHD && !dangTao && p.TrangThai == TrangThaiPhong.Trong;
         btnHuyTao.Visible = dangTao;
 

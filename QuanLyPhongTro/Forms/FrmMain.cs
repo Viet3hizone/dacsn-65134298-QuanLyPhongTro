@@ -3,7 +3,7 @@ using QuanLyPhongTro.Models;
 
 namespace QuanLyPhongTro.Forms;
 
-/// <summary>Khung chính: thanh tiêu đề + menu bên trái + vùng nội dung (theo mockup).</summary>
+/// <summary>Khung chính cho chủ trọ: thanh tiêu đề + menu bên trái + vùng nội dung.</summary>
 public class FrmMain : Form
 {
     [Browsable(false)]
@@ -12,10 +12,6 @@ public class FrmMain : Form
 
     readonly Panel content = new() { Dock = DockStyle.Fill, BackColor = Theme.Nen };
     readonly List<Button> navButtons = new();
-  
-
-    /// <summary>Khung chính đang mở, để form con chuyển sang mục khác (ví dụ từ Khách thuê sang Hợp đồng thuê).</summary>
-    
 
     static readonly Font FontMenu = new("Segoe UI", 12);
     static readonly Font FontMenuChon = new("Segoe UI", 12, FontStyle.Bold);
@@ -24,8 +20,6 @@ public class FrmMain : Form
 
     public FrmMain()
     {
-        bool chu = Session.LaChuTro;
-        
         Text = "Quản Lý Phòng Trọ";
         Font = Ui.Base;
         WindowState = FormWindowState.Maximized;
@@ -40,11 +34,11 @@ public class FrmMain : Form
             BackColor = Theme.Chinh,
             ForeColor = Color.White,
             Font = new Font("Segoe UI", 11),
-            Text = chu ? $"Quản Lý Phòng Trọ - Chủ trọ: {Session.HoTen}" : $"Quản Lý Phòng Trọ - Người thuê: {Session.HoTen}"
+            Text = $"Quản Lý Phòng Trọ - Chủ trọ: {Session.HoTen}"
         };
         var side = new Panel { Dock = DockStyle.Left, Width = 250, BackColor = Theme.Chinh };
 
-        var items = chu ? MenuChuTro() : MenuKhach();
+        var items = MenuChuTro();
         // Dock=Top: control add sau nằm trên cùng, nên add ngược để mục đầu ở trên
         for (int i = items.Count - 1; i >= 0; i--)
         {
@@ -52,7 +46,6 @@ public class FrmMain : Form
             var b = NutMenu(text, Theme.Chinh);
             b.Click += (_, _) => Mo(b, make);
             navButtons.Insert(0, b);
-       
             side.Controls.Add(b);
         }
 
@@ -65,7 +58,6 @@ public class FrmMain : Form
         Load += (_, _) => { if (navButtons.Count > 0) navButtons[0].PerformClick(); };
     }
 
-    /// <summary>Nút menu phẳng chữ trắng. UseMnemonic=false để dấu & (Dịch vụ &amp; đơn giá) không bị nuốt.</summary>
     static Button NutMenu(string text, Color nen)
     {
         var b = new Button
@@ -89,7 +81,6 @@ public class FrmMain : Form
         return b;
     }
 
-    /// <summary>Mục đang chọn: nền trắng, chữ xanh đậm. Mục khác: nền xanh, chữ trắng.</summary>
     static void Chon(Button b, bool chon)
     {
         b.BackColor = chon ? Color.White : Theme.Chinh;
@@ -106,21 +97,11 @@ public class FrmMain : Form
         ("Khách thuê", () => new FrmKhachThue()),
         ("Hợp đồng thuê", () => new FrmHopDong()),
         ("Dịch vụ & đơn giá", () => new FrmDichVu()),
-        ("Chỉ số điện nước", () => new FrmTamThoi("Chỉ số điện nước", "Sẽ làm ở Tuần 5")),
-        ("Lập hóa đơn", () => new FrmTamThoi("Lập hóa đơn", "Sẽ làm ở Tuần 5")),
-        ("Thu tiền & công nợ", () => new FrmTamThoi("Thu tiền & công nợ", "Sẽ làm ở Tuần 6")),
-        ("Thống kê doanh thu", () => new FrmTamThoi("Thống kê doanh thu", "Sẽ làm ở Tuần 7")),
+        ("Chỉ số điện nước", () => new FrmChiSo()),
+        ("Lập hóa đơn", () => new FrmLapHoaDon()),
+        ("Thu tiền & công nợ", () => new FrmThuTien()),
+        ("Thống kê doanh thu", () => new FrmThongKe()),
     };
-
-    static List<(string, Func<Form>)> MenuKhach() => new()
-    {
-        ("Hóa đơn tháng này", () => new FrmTamThoi("Hóa đơn tháng này", "Sẽ làm ở Tuần 5-6")),
-        ("Lịch sử thanh toán", () => new FrmTamThoi("Lịch sử thanh toán", "Sẽ làm ở Tuần 6")),
-        ("Thông tin cá nhân", () => new FrmThongTinKhach()),
-    };
-
-    /// <summary>Mở mục Hợp đồng thuê với phòng chọn sẵn và người đại diện chọn sẵn (dùng sau khi chủ trọ duyệt khách).</summary>
-   
 
     void Mo(Button b, Func<Form> make)
     {
@@ -133,7 +114,7 @@ public class FrmMain : Form
         var form = make();
         form.TopLevel = false;
         form.FormBorderStyle = FormBorderStyle.None;
-        form.BackColor = Theme.Nen;     // mọi form con dùng chung nền xám nhạt như mockup
+        form.BackColor = Theme.Nen;
         form.Dock = DockStyle.Fill;
         content.Controls.Add(form);
         form.Show();

@@ -187,6 +187,15 @@ public static class HopDongDAL
         catch { tx.Rollback(); throw; }
     }
 
+    // ---------- Số xe gửi ----------
+
+    public static int GetSoXe(int hopDongId) =>
+        Convert.ToInt32(Scalar("SELECT SoXe FROM HopDong WHERE Id=@id", P("@id", hopDongId)));
+
+    public static void SetSoXe(int hopDongId, int soXe, int chuTroId) => Execute(
+        @"UPDATE h SET SoXe=@x FROM HopDong h JOIN Phong p ON p.Id = h.PhongId
+          WHERE h.Id=@id AND p.ChuTroId=@c", P("@x", soXe), P("@id", hopDongId), P("@c", chuTroId));
+
     // ---------- Người ở chung ----------
 
     const string DongBoSoNguoi =
